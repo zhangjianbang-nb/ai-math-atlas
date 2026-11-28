@@ -1,0 +1,119 @@
+{
+  "id": "s11",
+  "num": "11",
+  "title": "3D 生成（3D Generation）",
+  "subtitle": "从「几个视角」或「一句话」造出一个可渲染的三维世界",
+  "intro": "3D 生成的核心不是「画得像」，而是「几何对」：相机要对、旋转要对、曲面要光顺、拓扑不能错、渲染要可微。所以它要射影几何管相机，李群管旋转，微分几何管曲面，计算几何管网格，拓扑管洞，PDE 管水平集，数值优化管 BA。",
+  "nodes": [
+    {
+      "name": "多视图几何",
+      "alias": "相机模型、三角测量",
+      "plain": "3D 重建的骨架：相机怎么投影、同一个点在不同视角的约束、怎么从两条视线交会出深度。3D 生成如果要做多视角一致，就必须懂这些。",
+      "math": "相机矩阵、本质/基础矩阵、极线约束、三角测量、PnP、BA。",
+      "formula": "$$x\\sim K[R\\mid t]X,\\qquad x'^{\\top}Fx=0,\\qquad X=\\arg\\min\\sum_i\\|\\pi_i(X)-x_i\\|^2$$",
+      "use": ["G", "V"],
+      "how": "3DGS/NeRF 的相机标定；多视角生成的一致性；SfM/SLAM；3D 数据集构建。",
+      "books": [
+        {"t": "视觉SLAM十四讲", "p": "p8、p26", "id": "c37254dc22"}
+      ]
+    },
+    {
+      "name": "微分几何",
+      "alias": "流形、曲面、曲率",
+      "plain": "3D 形状是曲面，曲面有曲率。曲率决定它看起来光不顺、有没有尖角。生成 3D 不是生成一堆点，而是生成一个几何上合理的曲面/体积。",
+      "math": "曲面、第一/第二基本形式、主曲率、Gauss 曲率、平均曲率、法线。",
+      "formula": "$$K=\\kappa_1\\kappa_2,\\qquad H=\\frac{\\kappa_1+\\kappa_2}{2},\\qquad \\mathbf n=\\frac{S_u\\times S_v}{\\|S_u\\times S_v\\|}$$",
+      "use": ["G"],
+      "how": "曲面重建/平滑；3DGS 高斯基元的朝向；曲率正则；几何深度学习。",
+      "books": [
+        {"t": "简明微分几何", "p": "p154（曲率）", "id": "4421b2cad1"}
+      ]
+    },
+    {
+      "name": "李群李代数",
+      "alias": "SO(3)、SE(3)",
+      "plain": "相机位姿和物体旋转是李群，不能当普通向量加减。优化时用李代数（旋转向量）走一步，再指数映射回旋转矩阵，这样更新永远合法。",
+      "math": "SO(3)/SE(3)、指数/对数映射、伴随、BCH、旋量。",
+      "formula": "$$R\\leftarrow R\\exp(\\delta\\omega^\\wedge),\\qquad T=\\begin{bmatrix}R&t\\\\0&1\\end{bmatrix}\\in SE(3)$$",
+      "use": ["G", "R"],
+      "how": "3DGS 相机优化；物体位姿估计；3D 生成的可控旋转；机器人抓取。",
+      "books": [
+        {"t": "旋量代数与李群、李代数（戴建生）", "p": "p369", "id": "9263fd307f"},
+        {"t": "视觉SLAM十四讲", "p": "p116", "id": "c37254dc22"}
+      ]
+    },
+    {
+      "name": "计算几何",
+      "alias": "点云、网格、三角剖分",
+      "plain": "点云→网格→可渲染模型。Delaunay 三角剖分把点连成不瘦长的三角形；Voronoi 划分地盘；凸包找最外层。3D 生成的最终产物通常要过这一关。",
+      "math": "Delaunay/Voronoi、凸包、网格简化、法线估计、碰撞检测、体素化。",
+      "formula": "$$\\mathrm{Delaunay}(P)=\\text{Voronoi}(P)\\text{ 的对偶},\\qquad \\chi=V-E+F$$",
+      "use": ["G"],
+      "how": "点云网格化（Poisson/marching cubes）；3DGS→mesh；碰撞检测；LOD。",
+      "books": [
+        {"t": "数学手册（原书第10册）", "p": "p1585", "id": "b982ef9b5d"}
+      ]
+    },
+    {
+      "name": "拓扑学",
+      "alias": "连通性、拓扑不变量",
+      "plain": "3D 形状的「洞」和「连通块」是拓扑。生成一个手柄、一个杯子，必须保住那个洞；不能把甜甜圈生成实心球。拓扑不变量是「形状的灵魂」。",
+      "math": "同胚、亏格、Betti 数、Euler 示性数、持续同调、拓扑简化。",
+      "formula": "$$\\chi=2-2g\\ (\\text{闭曲面}),\\qquad \\beta_0-\\beta_1+\\beta_2=\\chi$$",
+      "use": ["G", "M"],
+      "how": "3D 生成的拓扑约束；网格修复；形状检索；TDA 分析生成多样性。",
+      "books": [
+        {"t": "点集拓扑学题解与反例（陈肇姜）", "p": "p38", "id": "05342d6ee6"}
+      ]
+    },
+    {
+      "name": "变分法",
+      "alias": "曲面优化、能量最小化",
+      "plain": "曲面重建可以写成「最小化一个能量」：既要贴近观测点，又要光滑、不能乱折。变分法给出这个能量的 Euler–Lagrange 方程，数值上就是迭代求解。",
+      "math": "能量泛函、Euler–Lagrange、最小曲面、Willmore 能量、正则化。",
+      "formula": "$$E[S]=\\int\\big(\\|S-p\\|^2+\\lambda\\|\\Delta S\\|^2\\big),\\qquad \\frac{\\delta E}{\\delta S}=0$$",
+      "use": ["G"],
+      "how": "曲面重建/平滑；mesh 正则；3D 生成的几何先验；物理能量约束。",
+      "books": [
+        {"t": "数学物理方法（第三版）第十一章", "p": "p25", "id": "9efec14cb1"}
+      ]
+    },
+    {
+      "name": "PDE（Level Set/曲率流）",
+      "alias": "水平集、曲率流",
+      "plain": "用水平集表示曲面：曲面是 3D 标量场的零等值面。曲率流让曲面像肥皂膜一样演化，自动变光滑。这是经典的 3D 形状演化方法。",
+      "math": "水平集方程、曲率流、Hamilton–Jacobi、符号距离函数、拓扑变化。",
+      "formula": "$$\\partial_t\\phi+V|\\nabla\\phi|=0,\\qquad V=-\\kappa=-\\nabla\\cdot\\frac{\\nabla\\phi}{|\\nabla\\phi|}$$",
+      "use": ["G", "V"],
+      "how": "3D 形状演化；mesh 平滑；拓扑变化处理；医学图像分割/重建。",
+      "books": [
+        {"t": "应用偏微分方程讲义（姜礼尚）", "p": "p93（有限元）", "id": "85991742f0"}
+      ]
+    },
+    {
+      "name": "数值优化（Bundle Adjustment）",
+      "alias": "Bundle Adjustment",
+      "plain": "BA 是同时优化几百万个相机参数和 3D 点，让「投影回去的像素」和「真实像素」误差最小。稀疏性 + LM 算法是关键：Hessian 是稀疏的，可以分块解。",
+      "math": "非线性最小二乘、Levenberg–Marquardt、稀疏 Hessian、Schur 补、鲁棒核。",
+      "formula": "$$\\min_{\\{R_i,t_i,X_j\\}}\\sum_{ij}\\rho\\big(\\|\\pi(R_iX_j+t_i)-x_{ij}\\|^2\\big),\\qquad (J^{\\top}J+\\lambda I)\\delta=-J^{\\top}r$$",
+      "use": ["G"],
+      "how": "SfM/SLAM；3DGS 的相机/点优化；多视角重建；神经渲染的位姿校准。",
+      "books": [
+        {"t": "视觉SLAM十四讲", "p": "p225（BA）", "id": "c37254dc22"},
+        {"t": "Numerical Optimization（Nocedal）", "p": "p666", "id": "b341c98df9"}
+      ]
+    },
+    {
+      "name": "几何概率",
+      "alias": "随机形状、形状分布",
+      "plain": "把「形状」当成随机变量，研究形状空间的概率分布。生成模型就是在形状分布上采样：给定文本/图像条件，采样一个形状。",
+      "math": "形状空间、随机几何、点过程、形状分布、几何测度。",
+      "formula": "$$S\\sim\\mathbb P(\\cdot\\mid c),\\qquad \\mathbb P(S)=\\int\\mathbb P(S\\mid z)\\mathbb P(z)\\,dz$$",
+      "use": ["G"],
+      "how": "3D 生成模型（扩散/flow 在形状空间）；形状插值；形状先验；数据增强。",
+      "books": [
+        {"t": "本库无几何概率专书", "p": "见总纲 §5 与外部经典", "id": ""}
+      ]
+    }
+  ]
+}

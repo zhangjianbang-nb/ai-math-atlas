@@ -1,0 +1,94 @@
+{
+  "id": "s08",
+  "num": "08",
+  "title": "统计学习与深度学习理论",
+  "subtitle": "「训练好」为什么等于「测试好」",
+  "intro": "这一层回答一个最朴素的问题：模型在训练集上表现好，凭什么在没见过的数据上也表现好？统计学习理论用「假设空间复杂度」给出上界，核方法把相似度变成高维内积，隐式正则化解释为什么梯度下降偏爱简单解，Scaling law 则把规模与损失的关系写成幂律。",
+  "nodes": [
+    {
+      "name": "统计学习理论",
+      "alias": "PAC、VC Dimension",
+      "plain": "用「假设空间有多复杂」来预测「训练好是否等于测试好」。VC 维是一个模型能打散多少点的度量：能打散的点越多，模型越能背，泛化界越松。",
+      "math": "PAC 学习、VC 维、生长函数、泛化界、ERM、结构风险最小化。",
+      "formula": "$$R(f)\\le\\hat R_n(f)+O\\left(\\sqrt{\\frac{\\mathrm{VC}(\\mathcal F)\\log n}{n}}\\right)$$",
+      "use": ["L", "V", "W"],
+      "how": "模型选择/容量控制；LLM 的泛化之谜；视频/3D 生成的过拟合诊断；世界模型的样本效率。",
+      "books": [
+        {"t": "深度学习之美", "p": "p32–42（VC 维/泛化）", "id": "7059aee4a2"}
+      ]
+    },
+    {
+      "name": "Rademacher 复杂度",
+      "alias": "泛化界",
+      "plain": "给模型随机贴标签，看它拟合随机噪声的能力。拟合得越厉害，说明它越「能背」，泛化界越松。它比 VC 维更细，能反映数据分布。",
+      "math": "Rademacher 复杂度、经验 Rademacher 复杂度、Massart 引理、泛化界、contraction 不等式。",
+      "formula": "$$\\mathfrak R_n(\\mathcal F)=\\mathbb E_{\\sigma}\\sup_{f\\in\\mathcal F}\\frac1n\\sum_{i=1}^n\\sigma_if(x_i)$$",
+      "use": ["L", "M"],
+      "how": "神经网络泛化界；多模态表示的可分性分析；对抗鲁棒性界。",
+      "books": [
+        {"t": "Quantum Machine Learning", "p": "p80（Rademacher）", "id": "d8811a12c2"}
+      ]
+    },
+    {
+      "name": "核方法",
+      "alias": "RKHS、Kernel Methods",
+      "plain": "不用显式算高维特征，只要算「两个样本的相似度」。核函数等于隐式地把数据映射到高维，再在那里做内积。注意力可以写成核回归，高斯过程就是核方法的贝叶斯版。",
+      "math": "正定核、RKHS、表示定理、核岭回归、SVM、MMD、核均值嵌入。",
+      "formula": "$$k(x,y)=\\langle\\varphi(x),\\varphi(y)\\rangle_{\\mathcal H},\\qquad f^\\star=\\sum_i\\alpha_ik(x_i,\\cdot)$$",
+      "use": ["L", "M", "W"],
+      "how": "注意力 = Nadaraya–Watson 核回归；MMD 做分布对齐；高斯过程世界模型；多模态核融合。",
+      "books": [
+        {"t": "Analysis（Barry Simon）第三卷", "p": "RKHS 章节", "id": "228f78a94a"}
+      ]
+    },
+    {
+      "name": "学习理论",
+      "alias": "Bias–Variance、泛化误差",
+      "plain": "误差 = 偏差（模型太简单，抓不住规律）+ 方差（模型太敏感，换批数据就变）+ 噪声（数据本身的不确定性）。欠拟合和过拟合就是这两头的拉扯。",
+      "math": "偏差—方差分解、泛化误差、训练误差、模型复杂度、交叉验证、学习曲线。",
+      "formula": "$$\\mathbb E\\big[(y-\\hat f(x))^2\\big]=\\mathrm{Bias}^2[\\hat f]+\\mathrm{Var}[\\hat f]+\\sigma^2$$",
+      "use": ["L", "V", "R"],
+      "how": "模型诊断；集成/蒸馏；Scaling 时判断是欠拟合还是过拟合；RL 的过估计/高方差。",
+      "books": [
+        {"t": "Applied Stochastic Analysis", "p": "偏差—方差章节", "id": "8b4cac626e"}
+      ]
+    },
+    {
+      "name": "隐式正则化",
+      "alias": "Implicit Bias",
+      "plain": "同样的训练损失，不同的优化算法会偏好不同的解。SGD 偏爱「平坦、简单、大间隔」的解，这不是你显式加的正则项，而是算法自带的偏好。这解释了为什么过参数化网络还能泛化。",
+      "math": "隐式偏置、最大间隔、平坦极小值、路径范数、算法稳定性。",
+      "formula": "$$\\min\\|w\\|_2\\ \\text{s.t.}\\ y_i(w^{\\top}x_i)\\ge1,\\qquad \\text{SGD 收敛到最大间隔解}$$",
+      "use": ["L", "V"],
+      "how": "LLM 的泛化；扩散模型的解选择；过参数化网络的泛化解释；优化器选择影响最终模型。",
+      "books": [
+        {"t": "deeplearning_book_en", "p": "p569、p281", "id": "0d6e9d6c08"},
+        {"t": "Numerical Optimization（Nocedal）", "p": "p16", "id": "b341c98df9"}
+      ]
+    },
+    {
+      "name": "Scaling Law",
+      "alias": "幂律、统计拟合",
+      "plain": "模型越大、数据越多、算力越多，loss 按幂函数下降。幂律在双对数坐标下是一条直线，所以可以用小模型的结果外推大模型。这是 LLM/视频/3D 生成做资源规划的核心经验规律。",
+      "math": "幂律、Chinchilla 缩放、计算最优前沿、外推、拟合优度。",
+      "formula": "$$L(N,D)=E+AN^{-\\alpha}+BD^{-\\beta},\\qquad N_{\\mathrm{opt}}\\propto C^{\\alpha/(\\alpha+\\beta)}$$",
+      "use": ["L", "V", "G"],
+      "how": "LLM 的训练 token/参数量规划；视频/3D 生成模型的规模预测；推理成本估算。",
+      "books": [
+        {"t": "本库无 Scaling Law 专书", "p": "见总纲 §11 与 Chinchilla 论文", "id": ""}
+      ]
+    },
+    {
+      "name": "表示学习理论",
+      "alias": "Representation Learning",
+      "plain": "学一个「坐标系统」，让下游任务变简单。好的表示把变化因素解开（disentangle），并且对无关变换不变。对比学习、对齐、解耦都是表示学习的数学问题。",
+      "math": "互信息目标、对比损失（InfoNCE）、解耦表示、等变表示、线性可探测性、范数/角度。",
+      "formula": "$$\\mathcal L_{\\mathrm{InfoNCE}}=-\\log\\frac{\\exp(q^{\\top}k_+/\\tau)}{\\sum_{j}\\exp(q^{\\top}k_j/\\tau)}$$",
+      "use": ["M", "L", "G"],
+      "how": "CLIP 图文对齐；LLM embedding；3D 形状表示；视频自监督；多模态共享语义空间。",
+      "books": [
+        {"t": "深度学习之美", "p": "p680、p34（表示学习）", "id": "7059aee4a2"}
+      ]
+    }
+  ]
+}

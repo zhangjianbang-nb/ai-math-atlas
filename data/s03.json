@@ -1,0 +1,111 @@
+{
+  "id": "s03",
+  "num": "03",
+  "title": "连续数学、动力系统与物理数学",
+  "subtitle": "世界怎么随时间和空间连续地演化",
+  "intro": "视频、世界模型、物理仿真共享同一个问题：给定现在的状态，下一刻是什么？答案的语言是微分方程和动力系统。ODE 管「随时间走」，PDE 管「一整片空间一起变」，泛函分析管「函数本身作为一个点」，动力系统管「长期会走到哪里」。",
+  "nodes": [
+    {
+      "name": "常微分方程 ODE",
+      "alias": "初值问题、稳定性、流映射",
+      "plain": "告诉你「现在在哪、速度多少」，就能算出未来轨迹。流映射把时间当成参数：同一个起点，走 1 秒到哪、走 2 秒到哪，形成一族变换。Flow Matching 和 Neural ODE 都是把模型写成 ODE。",
+      "math": "初值问题、存在唯一性（Picard–Lindelöf）、线性系统、稳定性、流映射 $\\varphi_t$、相图。",
+      "formula": "$$\\dot x=f(x,t),\\qquad x(t)=\\varphi_t(x_0),\\qquad \\varphi_{t+s}=\\varphi_t\\circ\\varphi_s$$",
+      "use": ["V", "W", "G"],
+      "how": "Flow Matching/Rectified Flow 学一个速度场，采样就是解 ODE；Neural ODE 把残差网络连续化；世界模型的 rollout 是 ODE 积分。",
+      "books": [
+        {"t": "常微分方程与动力系统（Tesch）", "p": "p178（动力系统）", "id": "02b2ae48be"},
+        {"t": "常微分方程定性与稳定性方法", "p": "p377（稳定性）", "id": "c1437ffb92"}
+      ]
+    },
+    {
+      "name": "偏微分方程 PDE",
+      "alias": "热方程、波动方程、输运方程",
+      "plain": "描述「一整片空间」如何随时间变。热方程是扩散把差异抹平，波动方程是扰动来回传，输运方程是物质被速度场带着走。视频里的烟、水、光，世界模型里的物理场，都是 PDE。",
+      "math": "二阶线性 PDE 分类（椭圆/抛物/双曲）、热方程、波动方程、输运方程、特征线、弱解、Sobolev 解。",
+      "formula": "$$\\partial_t u=\\alpha\\Delta u,\\qquad \\partial_t^2u=c^2\\Delta u,\\qquad \\partial_t\\rho+\\nabla\\cdot(\\rho v)=0$$",
+      "use": ["V", "W", "G"],
+      "how": "视频生成的物理先验；世界模型的物理仿真；3D 形状的 level-set/曲率流；Neural PDE solver/PINN。",
+      "books": [
+        {"t": "应用偏微分方程讲义（姜礼尚）", "p": "p189（流体）", "id": "85991742f0"},
+        {"t": "Partial Differential Equations III", "p": "全书", "id": "e4c87e77a0"}
+      ]
+    },
+    {
+      "name": "泛函分析",
+      "alias": "Hilbert、Banach、算子理论",
+      "plain": "把「函数」当成「点」，把「对函数做操作」当成「矩阵」。Hilbert 空间有无穷维内积，所以能做投影；算子就是无穷维矩阵。注意力可以写成核回归，训练可以写成算子逼近，都在这里。",
+      "math": "赋范空间、Banach/Hilbert 空间、有界算子、紧算子、谱定理、Riesz 表示、弱收敛。",
+      "formula": "$$\\langle f,g\\rangle=\\int f\\bar g\\,d\\mu,\\qquad \\|T\\|=\\sup_{\\|x\\|=1}\\|Tx\\|,\\qquad T=\\sum_n\\lambda_n P_n$$",
+      "use": ["L", "M", "W"],
+      "how": "核方法/RKHS；Neural Operator 学的是函数到函数的映射；扩散模型在 $L^2$ 里定义 score；泛化理论用算子范数控制复杂度。",
+      "books": [
+        {"t": "泛函分析（第6版）", "p": "p553（谱）", "id": "f8a9bc99f7"},
+        {"t": "GTM192 Elements of Functional Analysis", "p": "全书", "id": "b1186b7ac8"}
+      ]
+    },
+    {
+      "name": "Sobolev 空间",
+      "alias": "弱导数、函数正则性",
+      "plain": "允许函数「几乎处处」可导，用「能量」而不是逐点值来控制粗糙度。PDE 的解天然住在这里：你不需要函数处处光滑，只需要它的导数在积分意义下有限。",
+      "math": "弱导数、$W^{k,p}$ 空间、Sobolev 嵌入定理、迹定理、紧性。",
+      "formula": "$$\\|u\\|_{W^{k,p}}^p=\\sum_{|\\alpha|\\le k}\\|D^\\alpha u\\|_p^p,\\qquad W^{k,p}\\hookrightarrow C^{m,\\gamma}\\ (k>m+n/p)$$",
+      "use": ["W", "V", "G"],
+      "how": "PINN 的损失要在 Sobolev 空间里定义；物理场生成要控制高阶导；图像/视频的正则化用 BV/Sobolev 能量。",
+      "books": [
+        {"t": "应用偏微分方程讲义（姜礼尚）", "p": "p62–64（Sobolev）", "id": "85991742f0"}
+      ]
+    },
+    {
+      "name": "动力系统",
+      "alias": "稳定性、吸引子、分岔",
+      "plain": "研究系统长期会走到哪里。吸引子是所有轨迹最终聚拢的「谷底」；分岔是参数稍微一变，长期行为突然换模式。世界模型 rollout 几十步会不会漂、视频会不会崩，本质是动力系统稳定性问题。",
+      "math": "相空间、平衡点、Lyapunov 稳定性、极限环、吸引子、分岔、混沌、遍历性。",
+      "formula": "$$\\dot x=f(x),\\qquad V(x)>0,\\ \\dot V=\\nabla V\\cdot f<0\\ \\Rightarrow\\ \\text{渐近稳定}$$",
+      "use": ["W", "V", "R"],
+      "how": "世界模型的状态演化；视频长rollout 的漂移；RL 的训练动力学；扩散模型的概率流。",
+      "books": [
+        {"t": "常微分方程与动力系统（Tesch）", "p": "p178", "id": "02b2ae48be"},
+        {"t": "金兹堡—朗道方程", "p": "p616（分支）", "id": "40a418a0de"}
+      ]
+    },
+    {
+      "name": "连续介质力学",
+      "alias": "流体、弹性体、应力应变",
+      "plain": "把物质当成连续的一片，用应力、应变描述它怎么变形。Navier–Stokes 是流体版的牛顿第二定律。视频里的水、烟、布料、人体软组织，世界模型的物理一致性，都绕不开它。",
+      "math": "应变张量、应力张量、本构关系、Navier–Stokes、弹性动力学、守恒律。",
+      "formula": "$$\\partial_t v+(v\\cdot\\nabla)v=-\\frac{1}{\\rho}\\nabla p+\\nu\\Delta v,\\qquad \\nabla\\cdot v=0$$",
+      "use": ["V", "W"],
+      "how": "物理仿真数据生成；视频生成加流体先验；世界模型的物理约束损失。",
+      "books": [
+        {"t": "应用偏微分方程讲义（姜礼尚）", "p": "p198、p212（连续介质）", "id": "85991742f0"},
+        {"t": "有限元法 理论、格式与求解方法", "p": "p625", "id": "353a56ccfa"}
+      ]
+    },
+    {
+      "name": "谱理论",
+      "alias": "算子谱、特征函数、谱分解",
+      "plain": "把「振动模式」一般化。谱是系统所有可能的固有频率/增长率的集合；谱分解是把复杂演化拆成一组互不干扰的模式。状态空间模型（Mamba/SSM）能长序列建模，靠的就是谱。",
+      "math": "预解集、谱、点谱/连续谱、紧自伴算子谱定理、谱映射定理、半群生成元。",
+      "formula": "$$Au=\\lambda u,\\qquad e^{tA}=\\sum_\\lambda e^{\\lambda t}P_\\lambda,\\qquad \\sigma(A)=\\{\\lambda\\in\\mathbb C:A-\\lambda I\\ \\text{不可逆}\\}$$",
+      "use": ["L", "W", "G"],
+      "how": "SSM/Mamba 的 $A$ 矩阵谱决定记忆衰减；GNN 的拉普拉斯谱决定信息传播；PDE 稳定性由谱决定。",
+      "books": [
+        {"t": "泛函分析（第6版）", "p": "p553（谱理论）", "id": "f8a9bc99f7"}
+      ]
+    },
+    {
+      "name": "数值 PDE",
+      "alias": "有限差分、有限元、谱方法",
+      "plain": "把连续方程切成网格上的代数方程。显式法简单但步长稍大就会炸；隐式法稳定但要解线性系统；谱方法用全局基函数，精度高但适合规则区域。视频/世界的「脑内模拟」全靠它。",
+      "math": "有限差分、CFL 条件、显式/隐式格式、有限元弱形式、谱方法、稳定性与收敛阶。",
+      "formula": "$$u_i^{n+1}=u_i^n+\\Delta t\\,L(u^n),\\qquad \\mathrm{CFL}:\\ \\frac{c\\Delta t}{\\Delta x}\\le1$$",
+      "use": ["V", "W"],
+      "how": "扩散/flow 的 ODE 求解器；物理仿真器；世界模型的 differentiable simulation。",
+      "books": [
+        {"t": "偏微分方程数值解（莫顿）", "p": "p231", "id": "917f5c4850"},
+        {"t": "有限元法 理论、格式与求解方法", "p": "p625", "id": "353a56ccfa"}
+      ]
+    }
+  ]
+}

@@ -1,0 +1,129 @@
+{
+  "id": "s12",
+  "num": "12",
+  "title": "多模态生成（Multimodal Generation）",
+  "subtitle": "不要只建模每个模态，要建模「它们一起出现」",
+  "intro": "多模态的关键不是「把图编码成向量再拼起来」，而是理解模态之间的统计依赖：文本说「猫」，图像里就该有猫；视频里猫会动；3D 里猫有形状。数学上，这要求联合分布、互信息、跨模态对齐、Copula 依赖结构和张量表示。",
+  "nodes": [
+    {
+      "name": "联合概率",
+      "alias": "Joint Distribution",
+      "plain": "不要单独建模每个模态的边缘分布，而要建模「它们一起出现」的联合分布。联合分布里才有跨模态相关性：给定文本，图像的分布会变窄。",
+      "math": "联合分布、边缘化、条件分解、联合似然、配分函数。",
+      "formula": "$$p(x_{\\text{text}},x_{\\text{image}},x_{\\text{video}},x_{\\text{3d}}),\\qquad p(x,y)=p(x)p(y\\mid x)$$",
+      "use": ["M", "V", "G"],
+      "how": "统一多模态生成模型；文本-图像-视频联合建模；跨模态条件生成；世界模型的多传感器观测。",
+      "books": [
+        {"t": "概率论与数理统计（同济）", "p": "p33（联合分布）", "id": "9fe713831d"}
+      ]
+    },
+    {
+      "name": "条件概率",
+      "alias": "Conditional Generation",
+      "plain": "给文本生成图、给图生成文、给视频生成音频，都是条件生成 $p(y\\mid x)$。条件概率是「跨模态翻译」的数学：输入一个模态，输出另一个模态的分布。",
+      "math": "条件分布、条件期望、条件生成、分类器引导、无分类器引导。",
+      "formula": "$$p(y\\mid x)=\\frac{p(x,y)}{p(x)},\\qquad \\nabla\\log p(y\\mid x)=\\nabla\\log p(x,y)-\\nabla\\log p(x)$$",
+      "use": ["M", "V", "G"],
+      "how": "文本到图像/视频/3D；图像描述；语音-文本；classifier-free guidance 的条件/无条件差值。",
+      "books": [
+        {"t": "概率论与数理统计（同济）", "p": "p33", "id": "9fe713831d"}
+      ]
+    },
+    {
+      "name": "信息论（互信息）",
+      "alias": "Mutual Information",
+      "plain": "互信息衡量两个模态共享多少信息：知道文本能减少多少关于图像的不确定性。对比学习就是在最大化互信息的下界（InfoNCE）。",
+      "math": "互信息、条件互信息、InfoNCE、变分下界、数据加工不等式。",
+      "formula": "$$I(X;Y)=\\sum_{x,y}p(x,y)\\log\\frac{p(x,y)}{p(x)p(y)},\\qquad I(X;Y)\\ge\\log N-\\mathcal L_{\\mathrm{InfoNCE}}$$",
+      "use": ["M", "L", "V"],
+      "how": "CLIP 图文对齐；视频-音频同步；多模态检索；跨模态表示学习。",
+      "books": [
+        {"t": "机器人学状态估计", "p": "p23（熵）", "id": "65ab417f04"}
+      ]
+    },
+    {
+      "name": "最优传输（跨模态对齐）",
+      "alias": "Cross-modal Alignment",
+      "plain": "把图像分布和文本分布「搬」到一起。OT 给出跨模态对齐的几何距离：不是简单地把两个向量拉近，而是把整个分布搬过去。",
+      "math": "Wasserstein 距离、传输计划、跨域对齐、Gromov–Wasserstein、最优传输层。",
+      "formula": "$$W_2^2(\\mu_{\\text{img}},\\nu_{\\text{text}})=\\inf_{\\gamma}\\int\\|u-v\\|^2\\,d\\gamma(u,v)$$",
+      "use": ["M", "V"],
+      "how": "图文分布对齐；跨模态检索；多模态生成的对齐损失；域适应。",
+      "books": [
+        {"t": "Probability Theory", "p": "p632", "id": "db719d4224"}
+      ]
+    },
+    {
+      "name": "Copula",
+      "alias": "模态依赖建模",
+      "plain": "把每个模态的边缘分布和「它们怎么纠缠」分开。Copula 就是那层「纠缠函数」：你可以分别建模文本分布、图像分布，再用 Copula 描述它们一起出现的模式。",
+      "math": "Sklar 定理、Copula 函数、Gaussian/t-Copula、尾部依赖、秩相关。",
+      "formula": "$$F(x_1,\\dots,x_d)=C\\big(F_1(x_1),\\dots,F_d(x_d)\\big)$$",
+      "use": ["M"],
+      "how": "多模态联合生成；跨模态依赖建模；数据增广；风险/极端事件建模。",
+      "books": [
+        {"t": "本库无 Copula 专书", "p": "见总纲 §3.4", "id": ""}
+      ]
+    },
+    {
+      "name": "信息几何",
+      "alias": "概率空间几何",
+      "plain": "模态分布之间的「距离」不是欧氏距离，而是 Fisher 度量下的距离。对齐就是在信息几何空间里走测地线：不是把点硬拉，而是沿着分布空间的最短路径走。",
+      "math": "统计流形、Fisher 信息、测地线、自然梯度、$\\alpha$-散度。",
+      "formula": "$$g_{ij}=\\mathbb E[\\partial_i\\log p\\,\\partial_j\\log p],\\qquad D_\\alpha(p\\|q)=\\frac{4}{1-\\alpha^2}\\Big(1-\\int p^{(1-\\alpha)/2}q^{(1+\\alpha)/2}\\Big)$$",
+      "use": ["M", "L"],
+      "how": "跨模态分布对齐；多模态融合的几何度量；生成模型的分布评估。",
+      "books": [
+        {"t": "Encyclopedia of Mathematical Physics", "p": "p3015", "id": "b22b29cac2"}
+      ]
+    },
+    {
+      "name": "多线性代数",
+      "alias": "Tensor Decomposition",
+      "plain": "多模态特征天然是张量：文本×图像×视频×音频。Tucker/CP 分解把大张量拆成几个小因子，能找到跨模态的共同因子，也能压缩。",
+      "math": "张量、CP/Tucker 分解、张量秩、多线性映射、张量网络。",
+      "formula": "$$\\mathcal X\\approx\\mathcal G\\times_1U_1\\times_2U_2\\times_3U_3,\\qquad \\mathcal X\\approx\\sum_{r=1}^R a_r\\otimes b_r\\otimes c_r$$",
+      "use": ["M", "L"],
+      "how": "多模态融合；跨模态因子分析；模型压缩；注意力张量分解。",
+      "books": [
+        {"t": "简明微分几何", "p": "p135（张量）", "id": "4421b2cad1"}
+      ]
+    },
+    {
+      "name": "表示学习理论",
+      "alias": "Shared Representation",
+      "plain": "学一个共同语义空间，让不同模态的同一概念靠近，不同概念远离。对齐、融合、解耦都是表示学习的数学问题：什么该共享、什么该保留模态特有。",
+      "math": "共享/特有表示、对比学习、解耦、线性可探测性、范数/角度、CKA。",
+      "formula": "$$\\mathcal L=\\mathcal L_{\\text{align}}+\\lambda\\mathcal L_{\\text{uniform}},\\qquad \\text{同一概念}\\ \\|z_a-z_b\\|\\to0$$",
+      "use": ["M", "L", "G"],
+      "how": "CLIP/ALIGN；多模态 LLM 的投影层；视频-文本对齐；3D-文本对齐。",
+      "books": [
+        {"t": "深度学习之美", "p": "p680（表示学习）", "id": "7059aee4a2"}
+      ]
+    },
+    {
+      "name": "因果推断（跨模态）",
+      "alias": "跨模态因果关系",
+      "plain": "图文之间可能是因果（图里有猫→文本说猫），也可能只是相关（数据集中猫总和沙发一起出现）。因果推断帮你区分「真正导致」和「碰巧共现」。",
+      "math": "结构因果模型、混杂因子、干预、反事实、因果发现。",
+      "formula": "$$\\mathbb P(Y\\mid do(X=x))\\neq\\mathbb P(Y\\mid X=x)\\ \\text{当存在混杂}$$",
+      "use": ["M", "W"],
+      "how": "多模态因果发现；去偏（dataset bias）；跨模态反事实生成；世界模型的多传感器因果。",
+      "books": [
+        {"t": "机器人手册（第3卷）", "p": "p544", "id": "b1f7e302b9"}
+      ]
+    },
+    {
+      "name": "统计依赖",
+      "alias": "Independence、Dependence",
+      "plain": "判断两个模态是否独立：独立则联合=乘积，不独立才有跨模态信息。相关性度量有 Pearson、Spearman、HSIC、距离相关，能抓住非线性依赖。",
+      "math": "独立性、条件独立、相关系数、HSIC、距离相关、互信息。",
+      "formula": "$$X\\perp Y\\iff p(x,y)=p(x)p(y),\\qquad \\mathrm{HSIC}=\\|\\mathrm{Cov}(k_X,k_Y)\\|_{\\mathcal H\\otimes\\mathcal H}^2$$",
+      "use": ["M"],
+      "how": "模态独立性检验；跨模态信息量估计；特征选择；去冗余。",
+      "books": [
+        {"t": "概率论与数理统计（同济）", "p": "p33", "id": "9fe713831d"}
+      ]
+    }
+  ]
+}

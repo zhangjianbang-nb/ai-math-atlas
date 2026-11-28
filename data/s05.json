@@ -1,0 +1,133 @@
+{
+  "id": "s05",
+  "num": "05",
+  "title": "最优传输、变分法与信息几何",
+  "subtitle": "「把分布搬来搬去」的数学，生成模型的核心",
+  "intro": "生成模型的本质是：把一个简单分布（噪声）搬成一个复杂分布（数据）。最优传输研究「怎么搬最省力」，变分法研究「哪条路径/哪个函数让能量最小」，信息几何研究「概率分布构成的空间长什么样」。这三件事合起来，就是 Flow/Diffusion/多模态对齐的数学母体。",
+  "nodes": [
+    {
+      "name": "最优传输 OT",
+      "alias": "Monge、Kantorovich",
+      "plain": "把一堆沙子搬到另一堆，怎么搬最省力。Monge 版本要求每个点指定一个目的地；Kantorovich 版本允许拆分，用联合分布描述「多少沙子从 x 去 y」。后者是线性规划，能对偶、能算。",
+      "math": "Monge 问题、Kantorovich 松弛、传输计划、对偶、$c$-变换、Wasserstein 距离。",
+      "formula": "$$\\inf_{\\gamma\\in\\Pi(\\mu,\\nu)}\\int c(x,y)\\,d\\gamma(x,y),\\qquad \\sup_{\\phi,\\psi}\\mathbb E_\\mu[\\phi]+\\mathbb E_\\nu[\\psi]\\ \\text{s.t.}\\ \\phi\\oplus\\psi\\le c$$",
+      "use": ["V", "G", "M", "R"],
+      "how": "Flow Matching 的路径选择；多模态分布对齐；RL 的占用测度；3D 形状分布匹配。",
+      "books": [
+        {"t": "Probability Theory", "p": "p387、p632（Wasserstein）", "id": "db719d4224"},
+        {"t": "Convex Optimization（Boyd）", "p": "p31（对偶）", "id": "ed692bd896"}
+      ]
+    },
+    {
+      "name": "Wasserstein 几何",
+      "alias": "Wasserstein Distance、Geodesic",
+      "plain": "衡量两个分布「搬起来多费劲」，比 KL 更懂几何：即使两个分布支撑不重叠，Wasserstein 也能给出有意义的距离。Wasserstein 空间本身是个弯曲空间，测地线就是最优搬运路径。",
+      "math": "$p$-Wasserstein 距离、Wasserstein 空间、测地线、切空间、Otto 度量。",
+      "formula": "$$W_p(\\mu,\\nu)=\\Big(\\inf_{\\gamma\\in\\Pi(\\mu,\\nu)}\\int\\|x-y\\|^p\\,d\\gamma\\Big)^{1/p}$$",
+      "use": ["V", "M", "G"],
+      "how": "生成模型评估（FID 的数学亲戚）；Flow 的直线化；多模态分布对齐；形状插值。",
+      "books": [
+        {"t": "Probability Theory", "p": "p632", "id": "db719d4224"}
+      ]
+    },
+    {
+      "name": "Sinkhorn",
+      "alias": "熵正则化、矩阵缩放",
+      "plain": "精确 OT 太慢，加一点熵让它变简单：最优传输计划变成「轮流归一化行和列」的迭代，这就是 Sinkhorn。加熵还让问题严格凸、可微，能端到端训练。",
+      "math": "熵正则 OT、Sinkhorn–Knopp 迭代、矩阵缩放、$\\varepsilon$-收敛。",
+      "formula": "$$K=\\exp(-C/\\varepsilon),\\qquad u\\leftarrow\\frac{1}{Kv},\\quad v\\leftarrow\\frac{1}{K^{\\top}u},\\qquad P=\\operatorname{diag}(u)K\\operatorname{diag}(v)$$",
+      "use": ["M", "V"],
+      "how": "高效 OT 层；跨模态匹配；点云配准；生成模型的分布距离。",
+      "books": [
+        {"t": "Quantum Machine Learning", "p": "p63（Sinkhorn 一句）", "id": "d8811a12c2"}
+      ]
+    },
+    {
+      "name": "动态最优传输",
+      "alias": "Benamou–Brenier",
+      "plain": "把「搬沙子」看成「随时间流动的流体」：最小化整段时间里的动能。连续性方程保证物质不凭空出现/消失。这个动态形式就是 Flow Matching 的直接母体。",
+      "math": "Benamou–Brenier 公式、连续性方程、最小动能、测地线。",
+      "formula": "$$W_2^2(\\mu,\\nu)=\\inf_{(\\rho_t,v_t)}\\int_0^1\\!\\!\\int\\rho_t\\|v_t\\|^2\\,dx\\,dt,\\qquad \\partial_t\\rho_t+\\nabla\\cdot(\\rho_tv_t)=0$$",
+      "use": ["V", "G", "M"],
+      "how": "Flow Matching/Rectified Flow 的参数化；视频的概率路径；3D 生成的连续变形。",
+      "books": [
+        {"t": "应用偏微分方程讲义", "p": "p189（连续性方程）", "id": "85991742f0"}
+      ]
+    },
+    {
+      "name": "Otto Calculus",
+      "alias": "Wasserstein 空间微分结构",
+      "plain": "在「分布空间」上做微积分：每个概率分布是一个点，Wasserstein 度量给了它们距离，于是可以谈梯度、测地线、梯度流。扩散模型可以看成「熵的 Wasserstein 梯度流」。",
+      "math": "Wasserstein 切空间、Otto 度量、梯度流、JKO 格式、$\\lambda$-凸性。",
+      "formula": "$$\\partial_t\\rho=\\nabla\\cdot\\Big(\\rho\\,\\nabla\\frac{\\delta\\mathcal F}{\\delta\\rho}\\Big),\\qquad \\rho_{k+1}=\\arg\\min_\\rho\\ \\mathcal F(\\rho)+\\frac{1}{2\\tau}W_2^2(\\rho,\\rho_k)$$",
+      "use": ["V", "M", "W"],
+      "how": "扩散模型的梯度流解释；采样器的设计；分布空间上的优化。",
+      "books": [
+        {"t": "Applied Stochastic Analysis", "p": "p192（Fokker–Planck）", "id": "8b4cac626e"}
+      ]
+    },
+    {
+      "name": "变分法",
+      "alias": "Euler–Lagrange 方程",
+      "plain": "不是找「哪个点最小」，而是找「哪条曲线/哪个函数」让泛函最小。Euler–Lagrange 方程就是泛函的「导数为零」。能量模型、物理仿真、最优控制都用它。",
+      "math": "泛函、第一变分、Euler–Lagrange 方程、自然边界条件、Hamilton 原理。",
+      "formula": "$$\\frac{\\delta J}{\\delta u}=\\frac{\\partial L}{\\partial u}-\\frac{d}{dx}\\frac{\\partial L}{\\partial u'}=0,\\qquad J[u]=\\int L(x,u,u')\\,dx$$",
+      "use": ["W", "G", "R"],
+      "how": "能量最小化曲面重建；物理仿真（最小作用量）；最优控制的变分推导；PINN 的弱形式。",
+      "books": [
+        {"t": "数学物理方法（第三版）第十一章", "p": "p25（变分法）", "id": "9efec14cb1"}
+      ]
+    },
+    {
+      "name": "凸分析",
+      "alias": "凸函数、Fenchel 对偶",
+      "plain": "凸函数只有一个谷底，局部最优就是全局最优。Fenchel 对偶把「最小化」翻译成「最大化」，往往更好算。OT 的对偶、RL 的约束优化、SVM 都用它。",
+      "math": "凸集/凸函数、次梯度、共轭函数、Fenchel 对偶、强对偶、KKT。",
+      "formula": "$$f^*(y)=\\sup_x\\big(\\langle x,y\\rangle-f(x)\\big),\\qquad f(x)+f^*(y)\\ge\\langle x,y\\rangle$$",
+      "use": ["R", "M", "L"],
+      "how": "OT 的 Kantorovich 对偶；约束 RL 的 Lagrangian；多模态对齐的凸松弛；MoE 路由的线性分配。",
+      "books": [
+        {"t": "Convex Optimization（Boyd）", "p": "p31", "id": "ed692bd896"},
+        {"t": "凸优化理论（Bertsekas）", "p": "p247", "id": "01af5f179d"}
+      ]
+    },
+    {
+      "name": "信息论",
+      "alias": "熵、KL、互信息、率失真",
+      "plain": "信息的「体积」。熵是平均惊讶程度；KL 是用错分布要多付多少比特；互信息是两个变量共享多少信息；率失真是「压缩到多少还能保留多少有用信息」。语言模型的 loss 就是交叉熵。",
+      "math": "熵、联合熵、条件熵、互信息、KL 散度、$f$-散度、率失真函数、信道容量。",
+      "formula": "$$H(X)=-\\sum_xp(x)\\log p(x),\\qquad \\mathrm{KL}(p\\|q)=\\sum_xp(x)\\log\\frac{p(x)}{q(x)},\\qquad I(X;Y)=H(X)-H(X\\mid Y)$$",
+      "use": ["L", "M", "V", "R"],
+      "how": "LLM 的交叉熵损失/困惑度；RLHF 的 KL 惩罚；多模态对比学习的 InfoNCE；视频压缩/生成率失真。",
+      "books": [
+        {"t": "机器人学状态估计", "p": "p23（熵）", "id": "65ab417f04"},
+        {"t": "Probability Theory", "p": "p628（大偏差与 KL）", "id": "db719d4224"}
+      ]
+    },
+    {
+      "name": "信息几何",
+      "alias": "Fisher Information、自然梯度",
+      "plain": "把「概率分布」看成弯曲空间里的点，Fisher 信息就是它的尺子。自然梯度是在这个弯曲空间里走最陡方向，比普通梯度更稳、更不受参数化影响。策略梯度、Shampoo、Fisher 剪枝都用它。",
+      "math": "统计流形、Fisher 信息矩阵、Chentsov 定理、自然梯度、测地线、$\\alpha$-联络。",
+      "formula": "$$g_{ij}(\\theta)=\\mathbb E\\big[\\partial_i\\log p(x\\mid\\theta)\\,\\partial_j\\log p(x\\mid\\theta)\\big],\\qquad \\tilde\\nabla L=g^{-1}\\nabla L$$",
+      "use": ["R", "L", "M"],
+      "how": "自然策略梯度（TRPO/PPO 的前身）；Shampoo/K-FAC 优化器；Fisher 信息剪枝/量化；多模态分布对齐的几何度量。",
+      "books": [
+        {"t": "Encyclopedia of Mathematical Physics", "p": "p3015（Fisher 信息）", "id": "b22b29cac2"},
+        {"t": "MATHEMATICAL METHODS FOR PHYSICS AND ENGINEERING", "p": "p1344", "id": "e49fac5a76"}
+      ]
+    },
+    {
+      "name": "Copula 理论",
+      "alias": "联合分布依赖结构",
+      "plain": "把每个变量的「边缘分布」和「它们怎么纠缠」分开：边缘分布各管各的，Copula 管它们怎么一起变。多模态联合生成可以分解成「每个模态的边缘」+「一个 Copula」。",
+      "math": "Copula 函数、Sklar 定理、Gaussian/t-Copula、尾部依赖、秩相关。",
+      "formula": "$$F(x_1,\\dots,x_d)=C\\big(F_1(x_1),\\dots,F_d(x_d)\\big),\\qquad C(u)=F\\big(F_1^{-1}(u_1),\\dots,F_d^{-1}(u_d)\\big)$$",
+      "use": ["M", "W"],
+      "how": "多模态联合分布建模；跨模态依赖结构；金融/风险之外，也适合建模「文本-图像-视频」的联合出现模式。",
+      "books": [
+        {"t": "本库无 Copula 专书", "p": "见总纲 §3.4 与外部经典", "id": ""}
+      ]
+    }
+  ]
+}

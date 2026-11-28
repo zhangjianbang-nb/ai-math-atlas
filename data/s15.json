@@ -1,0 +1,155 @@
+{
+  "id": "s15",
+  "num": "15",
+  "title": "强化学习（RL）",
+  "subtitle": "在「动作会改变未来」的世界里做序贯决策",
+  "intro": "RL 的数学骨架是：马尔可夫决策过程（MDP）描述环境，Bellman 方程把长期回报拆成递归，动态规划/值迭代求解，策略梯度在策略空间里优化，最优控制给出连续时间版本，博弈论处理多智能体，因果推断处理反事实，最优传输把策略看成占用测度。",
+  "nodes": [
+    {
+      "name": "马尔可夫决策过程",
+      "alias": "MDP、POMDP",
+      "plain": "RL 的母题：状态、动作、奖励、转移概率。智能体在状态 $s$ 选动作 $a$，环境给奖励 $r$ 并跳到 $s'$。目标是最大化长期折扣回报。",
+      "math": "MDP 五元组、策略、回报、值函数、动作值函数、Bellman 期望方程。",
+      "formula": "$$V^\\pi(s)=\\mathbb E_\\pi\\Big[\\sum_{t=0}^\\infty\\gamma^tr_t\\mid s_0=s\\Big],\\qquad V^\\pi(s)=\\sum_a\\pi(a\\mid s)\\sum_{s'}P(s'\\mid s,a)\\big[r+\\gamma V^\\pi(s')\\big]$$",
+      "use": ["R", "W"],
+      "how": "RL 算法的基础；世界模型 + MDP = 基于模型的 RL；LLM 的 RLHF 也可以写成 token-level MDP。",
+      "books": [
+        {"t": "概率机器人", "p": "p508（MDP）", "id": "91b3d22c2e"},
+        {"t": "Reinforcement Learning: State of the Art", "p": "p48", "id": "03fcc77557"}
+      ]
+    },
+    {
+      "name": "动态规划",
+      "alias": "Bellman Equation",
+      "plain": "把「长期回报」拆成「这一步奖励 + 下一状态的价值」。值迭代反复套 Bellman 方程直到收敛；策略迭代交替做策略评估和策略改进。",
+      "math": "Bellman 最优方程、值迭代、策略迭代、收缩映射、折扣因子。",
+      "formula": "$$V^\\star(s)=\\max_a\\Big[r(s,a)+\\gamma\\sum_{s'}P(s'\\mid s,a)V^\\star(s')\\Big],\\qquad \\|TV-TV'\\|\\le\\gamma\\|V-V'\\|$$",
+      "use": ["R"],
+      "how": "表格 RL；DQN 的目标网络；世界模型的值迭代；LLM 的 token-level 值估计。",
+      "books": [
+        {"t": "运筹学（本科第4版）", "p": "p176（动态规划）", "id": "80b0a0cc44"},
+        {"t": "Reinforcement Learning: State of the Art", "p": "p225", "id": "03fcc77557"}
+      ]
+    },
+    {
+      "name": "随机过程（马尔可夫链）",
+      "alias": "Markov Chain",
+      "plain": "策略诱导出一条马尔可夫链：状态按策略走，长期停留比例就是平稳分布。平均奖励、混合时间、探索都靠链的性质。",
+      "math": "策略诱导链、平稳分布、混合时间、遍历性、访问频率。",
+      "formula": "$$P_\\pi(s\\to s')=\\sum_a\\pi(a\\mid s)P(s'\\mid s,a),\\qquad d_\\pi P_\\pi=d_\\pi$$",
+      "use": ["R"],
+      "how": "策略评估；平均奖励 RL；探索/覆盖；世界模型的 rollout 分布。",
+      "books": [
+        {"t": "随机过程及其应用（刘次华）", "p": "p92", "id": "89d8eae2a9"}
+      ]
+    },
+    {
+      "name": "最优控制",
+      "alias": "HJB Equation",
+      "plain": "连续时间版的 Bellman。HJB 方程解出最优值函数，最优动作是让 Hamiltonian 最小。RL 的连续时间版本、世界模型的规划都用它。",
+      "math": "Hamilton–Jacobi–Bellman、Pontryagin 最大值原理、LQR、MPC、值函数。",
+      "formula": "$$0=\\max_a\\Big\\{r(x,a)+\\nabla_xV\\cdot f(x,a)+\\partial_tV\\Big\\},\\qquad a^\\star=\\arg\\max_a\\{r+\\nabla V\\cdot f\\}$$",
+      "use": ["R", "W"],
+      "how": "连续控制；LQR/MPC；世界模型的规划；RL 的连续时间极限。",
+      "books": [
+        {"t": "最优控制理论简明教程（雍炯敏）", "p": "p199–202（HJB）", "id": "578c77fde6"}
+      ]
+    },
+    {
+      "name": "博弈论",
+      "alias": "Nash Equilibrium",
+      "plain": "多智能体互相影响。Nash 均衡是「没人能单方面改策略变得更好」的状态。MARL、对抗训练、机制设计都靠它。",
+      "math": "策略博弈、Nash 均衡、零和博弈、Stackelberg、机制设计、遗憾最小化。",
+      "formula": "$$u_i(\\sigma_i^\\star,\\sigma_{-i}^\\star)\\ge u_i(\\sigma_i,\\sigma_{-i}^\\star)\\ \\forall\\sigma_i$$",
+      "use": ["R"],
+      "how": "多智能体 RL；self-play；对抗样本；LLM 的博弈/谈判；机制设计。",
+      "books": [
+        {"t": "运筹学（本科第4版）", "p": "p292（博弈论）", "id": "80b0a0cc44"}
+      ]
+    },
+    {
+      "name": "凸优化（策略优化）",
+      "alias": "Policy Optimization",
+      "plain": "策略优化常写成「在策略空间里最大化期望回报」。凸性/对偶给出全局保证；策略梯度的方差、步长、信任域都是优化问题。",
+      "math": "策略梯度、REINFORCE、TRPO/PPO、自然梯度、凸松弛。",
+      "formula": "$$\\nabla_\\theta J(\\theta)=\\mathbb E_{\\tau\\sim\\pi_\\theta}\\Big[\\sum_t\\nabla_\\theta\\log\\pi_\\theta(a_t\\mid s_t)\\,R(\\tau)\\Big]$$",
+      "use": ["R", "L"],
+      "how": "PPO/GRPO；RLHF；机器人控制；LLM 的推理 RL。",
+      "books": [
+        {"t": "Convex Optimization（Boyd）", "p": "p31", "id": "ed692bd896"}
+      ]
+    },
+    {
+      "name": "对偶理论（约束 RL）",
+      "alias": "Constrained RL",
+      "plain": "安全 RL/预算约束用 Lagrangian 对偶：把「约束」变成「价格」，对偶变量越高，越不敢违反约束。",
+      "math": "约束 MDP、Lagrangian、对偶上升、CMDP、安全保证。",
+      "formula": "$$\\max_\\theta\\min_{\\lambda\\ge0}\\ J(\\theta)-\\lambda\\big(C(\\theta)-d\\big)$$",
+      "use": ["R", "L"],
+      "how": "安全 RL；LLM 的有用性/安全性权衡；预算约束；多目标 RL。",
+      "books": [
+        {"t": "Convex Optimization（Boyd）", "p": "p31", "id": "ed692bd896"}
+      ]
+    },
+    {
+      "name": "贝叶斯决策（Bayesian RL）",
+      "alias": "Bayesian RL",
+      "plain": "不知道环境参数时，把参数也当成随机变量：先有先验，交互后更新后验，再在「信念」上做规划。探索就是为了减少不确定性。",
+      "math": "贝叶斯 MDP、信念 MDP、后验更新、信息价值、Thompson 采样。",
+      "formula": "$$b'(\\theta)\\propto p(o\\mid s,a,\\theta)b(\\theta),\\qquad a^\\star=\\arg\\max_a\\mathbb E_{b}[Q(s,a;\\theta)]$$",
+      "use": ["R", "W"],
+      "how": "探索/利用；贝叶斯优化；世界模型的不确定性；少样本 RL。",
+      "books": [
+        {"t": "概率机器人", "p": "p10", "id": "91b3d22c2e"}
+      ]
+    },
+    {
+      "name": "因果推断（反事实）",
+      "alias": "Counterfactual",
+      "plain": "「如果当时选了另一个动作会怎样」是反事实。策略评估的核心就是反事实估计：用日志数据估计一个新策略的回报，而不能真的去试。",
+      "math": "潜在结果、反事实、do-算子、off-policy evaluation、重要性采样。",
+      "formula": "$$V^\\pi=\\mathbb E_{s\\sim d^{\\pi_0}}\\Big[\\frac{\\pi(a\\mid s)}{\\pi_0(a\\mid s)}Q^{\\pi_0}(s,a)\\Big]$$",
+      "use": ["R", "W"],
+      "how": "Off-policy evaluation；离线 RL；RLHF 的偏好数据；世界模型的反事实 rollout。",
+      "books": [
+        {"t": "机器人手册（第3卷）", "p": "p544", "id": "b1f7e302b9"}
+      ]
+    },
+    {
+      "name": "最优传输（占用测度）",
+      "alias": "Occupancy Measure",
+      "plain": "策略对应一个「状态-动作占用测度」：在长期运行中，每个状态-动作对占多少时间。RL 可以看成在占用测度空间里做线性规划/最优传输。",
+      "math": "占用测度、线性规划形式、Wasserstein 距离、策略空间几何。",
+      "formula": "$$\\rho^\\pi(s,a)=(1-\\gamma)\\sum_{t=0}^\\infty\\gamma^tP(s_t=s,a_t=a),\\qquad \\sum_{s,a}\\rho^\\pi=1$$",
+      "use": ["R"],
+      "how": "策略优化的几何视角；模仿学习；逆 RL；多策略融合。",
+      "books": [
+        {"t": "Probability Theory", "p": "p632（Wasserstein）", "id": "db719d4224"}
+      ]
+    },
+    {
+      "name": "大偏差（稀有事件）",
+      "alias": "Rare Events",
+      "plain": "RL 里「罕见但致命」的失败：reward hacking、策略崩溃、极端样本。大偏差估计这些事件的指数速率，风险敏感 RL 用它做保守优化。",
+      "math": "大偏差、率函数、风险度量、CVaR、指数惩罚。",
+      "formula": "$$\\mathbb P(\\text{失败})\\approx e^{-nI},\\qquad \\mathrm{CVaR}_\\alpha=\\mathbb E[R\\mid R\\le\\mathrm{VaR}_\\alpha]$$",
+      "use": ["R", "L"],
+      "how": "风险敏感 RL；安全约束；RLHF 的极端输出抑制；采样温度。",
+      "books": [
+        {"t": "Probability Theory", "p": "p628", "id": "db719d4224"}
+      ]
+    },
+    {
+      "name": "平均场理论（多智能体）",
+      "alias": "Mean Field",
+      "plain": "智能体数量很多时，个体互动可以用「平均场」近似：每个智能体只感受到整体的平均影响，而不是逐个互动。平均场博弈/平均场 RL 让大规模多智能体可解。",
+      "math": "平均场近似、平均场博弈、McKean–Vlasov 方程、交换性、总体极限。",
+      "formula": "$$dX_t=b(X_t,\\mu_t)\\,dt+\\sigma\\,dW_t,\\qquad \\mu_t=\\mathcal L(X_t)$$",
+      "use": ["R"],
+      "how": "大规模 MARL；交通/人群仿真；经济模拟；多智能体 LLM。",
+      "books": [
+        {"t": "本库无平均场专书", "p": "见总纲 §4.5 与外部经典", "id": ""}
+      ]
+    }
+  ]
+}

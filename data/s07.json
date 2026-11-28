@@ -1,0 +1,99 @@
+{
+  "id": "s07",
+  "num": "07",
+  "title": "优化数学",
+  "subtitle": "所有模型训练的共同引擎",
+  "intro": "训练一个模型，说到底是在一个巨大的函数空间里找一组参数，让某个目标变小。凸优化给你「一定能找到全局最优」的保证，非凸优化告诉你深度网络的山脉长什么样，随机优化是真正在用的算法，对偶理论把约束变成价格，组合优化管离散选择。",
+  "nodes": [
+    {
+      "name": "凸优化",
+      "alias": "Convex Optimization",
+      "plain": "目标函数是碗形，怎么走都能到谷底。凸优化有全局最优保证，而且对偶问题往往更好解。OT、SVM、约束 RL、调度都是凸问题或凸松弛。",
+      "math": "凸集、凸函数、次梯度、强对偶、KKT 条件、内点法。",
+      "formula": "$$\\min_x f(x)\\ \\text{s.t.}\\ g_i(x)\\le0,\\ h_j(x)=0,\\qquad \\nabla f+\\sum_i\\lambda_i\\nabla g_i+\\sum_j\\mu_j\\nabla h_j=0$$",
+      "use": ["R", "M", "L"],
+      "how": "OT 的线性规划；约束 RL 的 Lagrangian；MoE 路由的分配问题；量化/剪枝的凸松弛。",
+      "books": [
+        {"t": "Convex Optimization（Boyd）", "p": "p31", "id": "ed692bd896"},
+        {"t": "凸优化理论（Bertsekas）", "p": "p247", "id": "01af5f179d"}
+      ]
+    },
+    {
+      "name": "非凸优化",
+      "alias": "局部极值、鞍点",
+      "plain": "深度学习的损失不是碗，而是连绵山脉。鞍点比局部极小更常见：某个方向是谷底，另一个方向是山顶。随机噪声和动量能帮你逃出鞍点。",
+      "math": "局部/全局极小、鞍点、Hessian 谱、临界点分类、逃逸率。",
+      "formula": "$$\\nabla f=0,\\qquad H=\\nabla^2f,\\qquad \\lambda_{\\min}(H)<0\\ \\Rightarrow\\ \\text{鞍点}$$",
+      "use": ["L", "V", "R"],
+      "how": "LLM 训练的损失景观；扩散模型训练的非凸性；RL 的策略优化；逃鞍点的噪声调度。",
+      "books": [
+        {"t": "凸优化理论（Bertsekas）", "p": "p249（非凸）", "id": "01af5f179d"},
+        {"t": "视觉SLAM十四讲", "p": "p309（非线性优化）", "id": "c37254dc22"}
+      ]
+    },
+    {
+      "name": "随机优化",
+      "alias": "SGD、Adam、Variance Reduction",
+      "plain": "每次只用一小批数据估计梯度，便宜但有噪声。噪声不是坏事：它能帮模型跳出尖锐谷底，找到更平坦、泛化更好的解。Adam 给每个参数配一个自适应步长。",
+      "math": "SGD、动量、AdaGrad/RMSProp/Adam、方差缩减（SVRG）、学习率调度、梯度裁剪。",
+      "formula": "$$\\theta_{t+1}=\\theta_t-\\eta g_t,\\qquad m_t=\\beta_1m_{t-1}+(1-\\beta_1)g_t,\\qquad \\theta\\leftarrow\\theta-\\eta\\frac{\\hat m_t}{\\sqrt{\\hat v_t}+\\epsilon}$$",
+      "use": ["L", "V", "R", "G"],
+      "how": "LLM 预训练/微调；扩散模型训练；RL 的策略梯度；3D 重建的随机优化。",
+      "books": [
+        {"t": "深度学习之美", "p": "p20、p265（SGD/Adam）", "id": "7059aee4a2"},
+        {"t": "Numerical Optimization（Nocedal）", "p": "p666", "id": "b341c98df9"}
+      ]
+    },
+    {
+      "name": "对偶理论",
+      "alias": "Lagrangian、KKT",
+      "plain": "把「带约束的最小化」变成「无约束的最大化」。对偶变量像「影子价格」：约束越紧，价格越高。KKT 说在最优解处，目标的梯度被约束的法向量抵消。",
+      "math": "Lagrange 函数、对偶问题、弱/强对偶、Slater 条件、KKT、敏感性分析。",
+      "formula": "$$\\mathcal L(x,\\lambda,\\mu)=f(x)+\\sum_i\\lambda_ig_i(x)+\\sum_j\\mu_jh_j(x),\\qquad \\lambda_i\\ge0,\\ \\lambda_ig_i(x)=0$$",
+      "use": ["R", "M"],
+      "how": "约束 RL（安全/预算）；OT 对偶；多模态多目标约束；MoE 容量约束。",
+      "books": [
+        {"t": "Convex Optimization（Boyd）", "p": "p31（对偶）", "id": "ed692bd896"},
+        {"t": "凸优化理论（Bertsekas）", "p": "p247", "id": "01af5f179d"}
+      ]
+    },
+    {
+      "name": "数值优化",
+      "alias": "二阶优化、拟牛顿法",
+      "plain": "一阶法只看坡度，二阶法还看「碗有多弯」。牛顿法用 Hessian 一步跳到谷底附近，但 Hessian 太大算不起，于是用拟牛顿（BFGS/L-BFGS）近似。大模型训练里的 Muon/Shampoo 也是二阶思想。",
+      "math": "牛顿法、拟牛顿、BFGS/L-BFGS、共轭梯度、信赖域、线搜索。",
+      "formula": "$$x_{k+1}=x_k-H_k^{-1}\\nabla f(x_k),\\qquad H_{k+1}=H_k+\\frac{y_ky_k^{\\top}}{y_k^{\\top}s_k}-\\frac{H_ks_ks_k^{\\top}H_k}{s_k^{\\top}H_ks_k}$$",
+      "use": ["L", "G", "R"],
+      "how": "LLM 二阶优化器（Shampoo/Muon）；BA 的 LM 算法；RL 的信任域方法；小模型的全量微调。",
+      "books": [
+        {"t": "Numerical Optimization（Nocedal）", "p": "p666", "id": "b341c98df9"},
+        {"t": "数学手册（原书第10册）", "p": "p1598", "id": "b982ef9b5d"}
+      ]
+    },
+    {
+      "name": "组合优化",
+      "alias": "整数规划、匹配问题",
+      "plain": "变量只能取整数/离散选项，搜索空间爆炸。但很多问题有特殊结构（匹配、最短路、最小生成树）可以多项式求解；剩下的用分支定界/启发式/学习型求解器。",
+      "math": "整数规划、分支定界、割平面、匹配、网络流、旅行商、近似算法。",
+      "formula": "$$\\min c^{\\top}x\\ \\text{s.t.}\\ Ax\\le b,\\ x\\in\\mathbb Z^n,\\qquad \\text{LP 松弛给出下界}$$",
+      "use": ["L", "C", "R"],
+      "how": "MoE 的 token 路由（分配/匹配）；Coding Agent 的搜索/修复计划；RL 的动作离散化；调度问题。",
+      "books": [
+        {"t": "运筹学教程（第5版）", "p": "p134（整数规划）", "id": "d0f24b78f2"},
+        {"t": "运筹学（本科第4版）", "p": "p216（图与网络）", "id": "80b0a0cc44"}
+      ]
+    },
+    {
+      "name": "多目标优化",
+      "alias": "Pareto Optimality",
+      "plain": "同时优化多个互相冲突的目标：质量 vs 速度、有用 vs 安全、正确 vs 简洁。没有唯一最优，只有 Pareto 前沿——不能再让一个变好而不让另一个变差。",
+      "math": "Pareto 支配、Pareto 前沿、标量化、加权和、$\\varepsilon$-约束、多目标梯度下降。",
+      "formula": "$$x\\prec y\\iff f_i(x)\\le f_i(y)\\ \\forall i\\ \\text{且至少一个}<,\\qquad \\min_x\\sum_iw_if_i(x)$$",
+      "use": ["M", "L", "C", "R"],
+      "how": "多模态生成的质量/多样性权衡；LLM 的有用性/安全性/长度；代码的正确性/效率；RL 的多奖励权衡。",
+      "books": [
+        {"t": "机器人手册（第3卷）", "p": "p650（多目标）", "id": "b1f7e302b9"}
+      ]
+    }
+  ]
+}

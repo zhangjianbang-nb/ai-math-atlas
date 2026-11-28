@@ -1,0 +1,142 @@
+{
+  "id": "s14",
+  "num": "14",
+  "title": "Coding LLM（代码大模型）",
+  "subtitle": "代码是「有语法、有语义、可验证」的离散对象",
+  "intro": "Coding LLM 和视频/3D 的数学差别最大：代码不是连续信号，而是离散结构。它要图论理解控制流/依赖，要形式语言和自动机理解语法，要数理逻辑和类型理论理解「程序对不对」，要组合优化做搜索和修复，要贝叶斯决策在不确定下选动作。最值得研究的三件套是：代码生成 + 程序验证 + 强化学习。",
+  "nodes": [
+    {
+      "name": "离散数学",
+      "alias": "集合、关系、组合",
+      "plain": "程序处理的是离散对象：集合、关系、排列组合。变量的作用域是集合，类型是集合，程序状态是「变量到值的映射」。组合计数告诉你搜索空间有多大。",
+      "math": "集合、关系、函数、偏序、组合计数、鸽巢原理、容斥。",
+      "formula": "$$|A\\cup B|=|A|+|B|-|A\\cap B|,\\qquad \\binom{n}{k}=\\frac{n!}{k!(n-k)!}$$",
+      "use": ["C"],
+      "how": "程序状态建模；测试用例组合；搜索空间估计；类型集合语义。",
+      "books": [
+        {"t": "数学手册（原书第10册）", "p": "p1585（离散数学）", "id": "b982ef9b5d"}
+      ]
+    },
+    {
+      "name": "图论",
+      "alias": "DAG、CFG、依赖图",
+      "plain": "程序就是图：控制流图（CFG）描述执行路径，数据依赖图描述变量谁依赖谁，调用图描述函数谁调谁。代码理解/优化/生成，本质都是在图上做推理。",
+      "math": "有向图、DAG、拓扑排序、强连通分量、支配树、数据流分析、图神经网络。",
+      "formula": "$$\\text{CFG}:\\ G=(V,E),\\qquad \\text{支配}:\\ d\\ \\mathrm{dom}\\ n\\iff\\text{所有路径都经过 }d$$",
+      "use": ["C", "L"],
+      "how": "编译器优化；代码摘要；漏洞检测；Coding Agent 的依赖分析；程序图神经网络。",
+      "books": [
+        {"t": "运筹学（本科第4版）", "p": "p216（图与网络）", "id": "80b0a0cc44"},
+        {"t": "运筹学教程（第5版）", "p": "p232（图论）", "id": "d0f24b78f2"}
+      ]
+    },
+    {
+      "name": "形式语言",
+      "alias": "正则语言、上下文无关文法",
+      "plain": "代码的语法是形式语言：正则文法描述 token，上下文无关文法描述语句结构。解析器就是按文法把字符串变成语法树。",
+      "math": "字母表、正则语言、上下文无关文法、推导树、Chomsky 层级、Parsing（LL/LR）。",
+      "formula": "$$L(G)=\\{w\\in\\Sigma^\\star:S\\Rightarrow^\\star w\\},\\qquad \\text{CFG}:\\ A\\to\\alpha$$",
+      "use": ["C"],
+      "how": "词法/语法分析；代码生成的语法约束；AST 表示；语法错误修复。",
+      "books": [
+        {"t": "深度学习之美", "p": "p205（形式语言一句）", "id": "7059aee4a2"}
+      ]
+    },
+    {
+      "name": "自动机理论",
+      "alias": "DFA、NFA、PDA",
+      "plain": "解析器就是自动机：词法分析用有限自动机（DFA/NFA），语法分析用下推自动机（PDA，因为有嵌套括号）。自动机是「识别语言」的机器。",
+      "math": "DFA/NFA、正则表达式等价、PDA、图灵机、可判定性。",
+      "formula": "$$\\delta:Q\\times\\Sigma\\to Q\\ (\\text{DFA}),\\qquad \\delta:Q\\times(\\Sigma\\cup\\{\\epsilon\\})\\to2^Q\\ (\\text{NFA})$$",
+      "use": ["C"],
+      "how": "词法分析器；语法高亮；代码模式匹配；解析器生成器。",
+      "books": [
+        {"t": "数学建模竞赛题解析", "p": "p101（自动机提及）", "id": "49c5d137b2"}
+      ]
+    },
+    {
+      "name": "数理逻辑",
+      "alias": "命题逻辑、谓词逻辑",
+      "plain": "程序断言的真假、推理规则。命题逻辑管「与或非」，谓词逻辑管「对所有/存在」。程序规格、循环不变式、契约，都是谓词逻辑公式。",
+      "math": "命题逻辑、谓词逻辑、量词、推理规则、可满足性、归结原理。",
+      "formula": "$$\\forall x\\,(P(x)\\to Q(x)),\\qquad \\exists x\\,P(x),\\qquad \\frac{P\\to Q,\\ P}{Q}\\ (\\text{modus ponens})$$",
+      "use": ["C"],
+      "how": "程序规格；循环不变式；SMT 求解；代码推理；LLM 的形式化推理。",
+      "books": [
+        {"t": "GTM053 A Course in Mathematical Logic", "p": "p17", "id": "8239b1ae13"}
+      ]
+    },
+    {
+      "name": "类型理论",
+      "alias": "Type System、Dependent Types",
+      "plain": "类型是对程序行为的静态约束。依赖类型能让「长度 n 的向量」成为类型的一部分，从而在编译期排除越界。类型系统是「不运行程序就能排除一类错误」的数学。",
+      "math": "类型判断、类型规则、简单类型 $\\lambda$ 演算、多态、依赖类型、线性类型。",
+      "formula": "$$\\frac{\\Gamma\\vdash e_1:\\tau\\to\\sigma,\\quad \\Gamma\\vdash e_2:\\tau}{\\Gamma\\vdash e_1\\,e_2:\\sigma}$$",
+      "use": ["C"],
+      "how": "类型检查；代码生成约束；Rust 所有权；依赖类型验证；LLM 生成类型正确的代码。",
+      "books": [
+        {"t": "本库无类型理论专书", "p": "见总纲 §7.3 与外部经典", "id": ""}
+      ]
+    },
+    {
+      "name": "程序语义",
+      "alias": "Operational / Denotational Semantics",
+      "plain": "给程序一个数学意义。操作语义说「一步步怎么执行」；指称语义说「整个程序对应什么数学对象」；公理语义用逻辑公式描述「执行前/后什么为真」。",
+      "math": "操作语义、指称语义、公理语义、域理论、指称的完备性。",
+      "formula": "$$\\langle C,s\\rangle\\to s',\\qquad \\llbracket C\\rrbracket:\\Sigma\\rightharpoonup\\Sigma,\\qquad \\{P\\}C\\{Q\\}$$",
+      "use": ["C"],
+      "how": "程序验证；编译器正确性；代码等价性判断；LLM 的程序理解。",
+      "books": [
+        {"t": "GTM053 A Course in Mathematical Logic", "p": "p17（语义）", "id": "8239b1ae13"}
+      ]
+    },
+    {
+      "name": "形式化验证",
+      "alias": "Hoare Logic、Model Checking",
+      "plain": "用数学证明程序正确。Hoare 三元组 $\\{P\\}C\\{Q\\}$ 说「如果执行前 P 成立，执行后 Q 成立」；模型检测穷举状态空间找反例。代码能不能编译、测试过不过、是否满足规格，都是可验证的反馈信号。",
+      "math": "Hoare 逻辑、最弱前置条件、循环不变式、模型检测、时序逻辑、抽象解释。",
+      "formula": "$$\\frac{\\{P\\}C_1\\{R\\},\\ \\{R\\}C_2\\{Q\\}}{\\{P\\}C_1;C_2\\{Q\\}},\\qquad \\mathrm{wp}(x:=e,Q)=Q[x\\leftarrow e]$$",
+      "use": ["C"],
+      "how": "程序验证；测试生成；Coding Agent 的验证器；智能合约审计；编译优化正确性。",
+      "books": [
+        {"t": "本库无 Hoare 逻辑专书", "p": "见总纲 §7.5 与外部经典", "id": ""}
+      ]
+    },
+    {
+      "name": "组合优化（搜索/匹配/调度）",
+      "alias": "搜索、匹配、调度",
+      "plain": "代码修复、测试生成、资源调度都是组合搜索：在巨大的离散空间里找一条可行路径。启发式、剪枝、A*、LLM 引导的搜索都是方法。",
+      "math": "状态空间搜索、A*、分支定界、匹配、调度、近似算法。",
+      "formula": "$$f(n)=g(n)+h(n)\\ (\\text{A}^\\star),\\qquad \\text{若 }h\\text{ 可采纳则最优}$$",
+      "use": ["C", "R"],
+      "how": "程序修复搜索；测试用例生成；任务调度；Coding Agent 的计划搜索。",
+      "books": [
+        {"t": "运筹学教程（第5版）", "p": "p134（整数规划）", "id": "d0f24b78f2"}
+      ]
+    },
+    {
+      "name": "复杂性理论",
+      "alias": "P、NP、近似算法",
+      "plain": "什么问题本质上难，什么只能近似。P/NP 告诉你「精确解可能等不到」，近似算法告诉你「能多接近」。这决定 Coding Agent 该用精确算法还是启发式。",
+      "math": "P/NP、NP 完全、归约、近似比、参数化复杂度、可判定性。",
+      "formula": "$$\\mathrm{P}\\subseteq\\mathrm{NP},\\qquad \\text{若 }\\mathrm{P}\\neq\\mathrm{NP}\\text{ 则 NP-hard 无多项式精确解}$$",
+      "use": ["C"],
+      "how": "算法选择；程序分析的可判定性；搜索剪枝；LLM 的推理复杂度。",
+      "books": [
+        {"t": "量子计算导论（上册）", "p": "p29（复杂性）", "id": "88f103f1f9"}
+      ]
+    },
+    {
+      "name": "贝叶斯决策",
+      "alias": "不确定性与决策",
+      "plain": "Coding Agent 在不确定环境下选动作：改这行还是那行？跑测试还是问人？贝叶斯决策用后验算期望效用，选期望最高的动作。",
+      "math": "贝叶斯决策、期望效用、价值 of information、风险、部分可观测决策。",
+      "formula": "$$a^\\star=\\arg\\max_a\\mathbb E_{\\theta\\sim p(\\theta\\mid D)}\\big[U(a,\\theta)\\big]$$",
+      "use": ["C", "R"],
+      "how": "Agent 的动作选择；测试/修复的权衡；何时询问用户；多步计划的期望收益。",
+      "books": [
+        {"t": "概率机器人", "p": "p439（POMDP 决策）", "id": "91b3d22c2e"}
+      ]
+    }
+  ]
+}

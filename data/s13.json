@@ -1,0 +1,129 @@
+{
+  "id": "s13",
+  "num": "13",
+  "title": "LLM（大语言模型）",
+  "subtitle": "把语言建模写成「算子链 + 条件计算 + 搜索」",
+  "intro": "LLM 表面上是「预测下一个词」，数学上是「在高维空间里做条件概率估计 + 大规模优化 + 近似推理」。概率论给出自回归分解，信息论给出交叉熵损失，矩阵/谱理论给出注意力和稳定性，随机矩阵解释缩放，信息几何解释自然梯度，稀疏优化解释 MoE。",
+  "nodes": [
+    {
+      "name": "概率论（自回归分解）",
+      "alias": "自回归概率分解",
+      "plain": "语言模型就是「给定前文，预测下一个词」的条件概率。整段文本的概率是每一步条件概率的乘积。这个分解是自回归生成的数学基础。",
+      "math": "链式法则、自回归分解、条件概率、采样（temperature/top-p）。",
+      "formula": "$$p(x_1,\\dots,x_T)=\\prod_{t=1}^Tp(x_t\\mid x_{<t}),\\qquad x_t\\sim p(\\cdot\\mid x_{<t})^{1/T}$$",
+      "use": ["L"],
+      "how": "GPT/LLaMA 的 next-token prediction；temperature/top-k/top-p 采样；beam search；推测解码。",
+      "books": [
+        {"t": "概率论与数理统计（同济）", "p": "p33", "id": "9fe713831d"}
+      ]
+    },
+    {
+      "name": "信息论（熵/交叉熵/KL）",
+      "alias": "熵、交叉熵、KL",
+      "plain": "训练损失是交叉熵：用模型分布去编码真实文本，平均要花多少比特。困惑度就是 $e^{\\text{loss}}$。KL 衡量模型分布和真实分布差多少，RLHF 用它限制策略别跑太远。",
+      "math": "熵、交叉熵、KL、困惑度、率失真、上下文熵。",
+      "formula": "$$\\mathcal L=-\\frac1N\\sum_t\\log p_\\theta(x_t\\mid x_{<t}),\\qquad \\mathrm{PPL}=\\exp(\\mathcal L)$$",
+      "use": ["L"],
+      "how": "预训练损失；知识蒸馏；RLHF 的 KL 惩罚；数据选择（低熵样本）；长上下文压缩。",
+      "books": [
+        {"t": "机器人学状态估计", "p": "p23（熵）", "id": "65ab417f04"}
+      ]
+    },
+    {
+      "name": "矩阵分析（SVD/低秩）",
+      "alias": "SVD、低秩近似",
+      "plain": "权重矩阵往往只有少数「主方向」在起作用。SVD 把矩阵拆成「旋转—拉伸—旋转」，只保留大的奇异值就是低秩近似。LoRA 就是利用这一点：不训练大矩阵，只训练两个小矩阵。",
+      "math": "SVD、Eckart–Young、核范数、低秩分解、条件数。",
+      "formula": "$$A=U\\Sigma V^{\\top},\\qquad A_k=\\sum_{i=1}^k\\sigma_iu_iv_i^{\\top}=\\arg\\min_{\\operatorname{rank}\\le k}\\|A-B\\|_F$$",
+      "use": ["L"],
+      "how": "LoRA/QLoRA；模型压缩/量化；权重分析；KV cache 低秩压缩。",
+      "books": [
+        {"t": "Gilbert Strang 线性代数导论", "p": "p377（SVD）", "id": "f10de0fed7"}
+      ]
+    },
+    {
+      "name": "谱理论",
+      "alias": "特征值、谱范数",
+      "plain": "谱范数控制梯度的放大倍数：矩阵的最大奇异值/特征值越大，连乘越容易爆炸。注意力/权重矩阵的谱决定训练稳定性，也决定长序列信息能传多远。",
+      "math": "谱范数、谱半径、特征值分布、条件数、幂迭代。",
+      "formula": "$$\\|A\\|_2=\\sigma_{\\max}(A),\\qquad \\rho(A)=\\max_i|\\lambda_i|,\\qquad \\|A^k\\|\\le\\|A\\|^k$$",
+      "use": ["L"],
+      "how": "初始化/谱归一化；梯度爆炸/消失诊断；SSM 的记忆衰减；注意力温度。",
+      "books": [
+        {"t": "泛函分析（第6版）", "p": "p553（谱）", "id": "f8a9bc99f7"}
+      ]
+    },
+    {
+      "name": "随机矩阵",
+      "alias": "高维矩阵谱分布",
+      "plain": "大模型的权重是巨大的随机矩阵，其特征值分布却服从普适规律（半圆律/Marchenko–Pastur）。这解释了为什么某些缩放、初始化、学习率在很大范围内都有效。",
+      "math": "Wigner 矩阵、半圆律、样本协方差、Marchenko–Pastur、自由概率。",
+      "formula": "$$\\rho_{\\mathrm{MP}}(\\lambda)=\\frac{1}{2\\pi\\gamma\\lambda}\\sqrt{(b-\\lambda)(\\lambda-a)}$$",
+      "use": ["L"],
+      "how": "初始化理论；谱分析；Scaling law 的统计物理视角；量化误差分析。",
+      "books": [
+        {"t": "Encyclopedia of Mathematical Physics", "p": "p779", "id": "b22b29cac2"}
+      ]
+    },
+    {
+      "name": "优化理论（SGD/Adam/二阶）",
+      "alias": "SGD、Adam、二阶优化",
+      "plain": "LLM 训练是在万亿参数上做随机优化。Adam 给每个参数自适应步长，学习率 warmup/decay 控制早期稳定和后期收敛，梯度裁剪防止爆炸。二阶方法（Shampoo/Muon）想利用曲率信息。",
+      "math": "SGD、Adam、学习率调度、梯度裁剪、二阶/拟牛顿、分布式优化。",
+      "formula": "$$\\theta_{t+1}=\\theta_t-\\eta_t\\frac{\\hat m_t}{\\sqrt{\\hat v_t}+\\epsilon},\\qquad \\eta_t=\\eta_{\\min}+\\tfrac12(\\eta_{\\max}-\\eta_{\\min})(1+\\cos(\\pi t/T))$$",
+      "use": ["L"],
+      "how": "预训练/微调；RLHF 的优化；MoE 的负载均衡；分布式训练的通信压缩。",
+      "books": [
+        {"t": "深度学习之美", "p": "p265（Adam）", "id": "7059aee4a2"}
+      ]
+    },
+    {
+      "name": "统计学习（泛化/Scaling）",
+      "alias": "泛化、Scaling Law",
+      "plain": "为什么大模型不是死记硬背？泛化界说容量大不一定坏，只要数据够、隐式正则够；Scaling law 说 loss 随参数量/数据量按幂律下降，可以用小模型外推大模型。",
+      "math": "泛化界、VC/Rademacher、双下降、Scaling law、计算最优。",
+      "formula": "$$L(N,D)=E+AN^{-\\alpha}+BD^{-\\beta}$$",
+      "use": ["L"],
+      "how": "模型规模规划；数据配比；早停/评测；蒸馏小模型。",
+      "books": [
+        {"t": "深度学习之美", "p": "p32（泛化）", "id": "7059aee4a2"}
+      ]
+    },
+    {
+      "name": "信息几何（Fisher）",
+      "alias": "Fisher Information",
+      "plain": "模型输出的分布构成一个弯曲空间，Fisher 信息是它的尺子。自然梯度在这个空间里走最陡方向，比普通梯度更稳、更不受参数化影响。Shampoo/K-FAC 是它的近似。",
+      "math": "Fisher 信息、自然梯度、KL 的局部二次近似、Chentsov 定理。",
+      "formula": "$$F_{ij}=\\mathbb E\\big[\\partial_i\\log p_\\theta\\,\\partial_j\\log p_\\theta\\big],\\qquad \\theta\\leftarrow\\theta-\\eta F^{-1}\\nabla\\mathcal L$$",
+      "use": ["L"],
+      "how": "自然梯度/Shampoo；Fisher 剪枝；量化敏感度；RLHF 的策略更新。",
+      "books": [
+        {"t": "Encyclopedia of Mathematical Physics", "p": "p3015", "id": "b22b29cac2"}
+      ]
+    },
+    {
+      "name": "稀疏优化（MoE）",
+      "alias": "MoE、稀疏激活",
+      "plain": "每次只激活一小部分专家/神经元，用很少的计算撬动很大的参数量。稀疏优化研究「在预算约束下选哪些用」：路由、负载均衡、容量约束。",
+      "math": "稀疏约束、$\\ell_0/\\ell_1$、top-k 路由、负载均衡、容量约束、专家选择。",
+      "formula": "$$y=\\sum_{i\\in\\mathrm{TopK}(g(x))}g_i(x)E_i(x),\\qquad \\mathcal L_{\\text{balance}}=\\text{Var}(\\text{load})$$",
+      "use": ["L"],
+      "how": "MoE 路由/负载均衡；稀疏注意力；激活稀疏；条件计算。",
+      "books": [
+        {"t": "凸优化理论（Bertsekas）", "p": "p247（约束）", "id": "01af5f179d"}
+      ]
+    },
+    {
+      "name": "近似理论（表达能力）",
+      "alias": "函数逼近、表达能力",
+      "plain": "神经网络能逼近多复杂的函数？宽度/深度/注意力的表达能力有数学界：万能逼近定理说足够宽的网能逼近连续函数，但没说什么深度/多少数据能学到。",
+      "math": "万能逼近、深度分离、Barron 空间、NTK、表达能力下界。",
+      "formula": "$$\\inf_{f\\in\\mathcal F}\\|f^\\star-f\\|_\\infty\\le\\epsilon\\ \\text{当宽度}\\to\\infty$$",
+      "use": ["L"],
+      "how": "架构设计；深度 vs 宽度；注意力表达能力；MoE 容量。",
+      "books": [
+        {"t": "泛函分析（第6版）", "p": "p553（算子逼近）", "id": "f8a9bc99f7"}
+      ]
+    }
+  ]
+}

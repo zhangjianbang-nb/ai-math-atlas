@@ -1,0 +1,235 @@
+{
+  "directions": [
+    {
+      "id": "W",
+      "name": "世界大模型",
+      "en": "World Models",
+      "tagline": "在脑内推演：状态是什么、怎么变、动作会怎样改变未来",
+      "essence": "世界模型不是「更长的视频」，也不是「会说话的 LLM」。它要有一个压缩的内部状态、一个状态如何演化的动力学、一个从状态生成观测的解码器，再加一个动作接口。用一句话说：它是一台可以「想象」的沙盒，你在里面试动作，它告诉你未来会怎样。",
+      "stack": [
+        {"layer": "地基", "items": ["s01n05", "s01n04", "s03n03", "s03n01"]},
+        {"layer": "骨架", "items": ["s09n01", "s09n02", "s09n03", "s09n04", "s09n05"]},
+        {"layer": "专项", "items": ["s09n06", "s09n07", "s09n08", "s09n09", "s09n10", "s15n04"]}
+      ],
+      "chain": [
+        {"f": "$$s_{t+1}=f_\\theta(s_t,a_t),\\qquad o_t=g_\\theta(s_t)$$", "c": "状态演化 + 观测生成：世界模型的两条腿"},
+        {"f": "$$b'(s')\\propto O(o\\mid s')\\sum_sT(s'\\mid s,a)b(s)$$", "c": "信念更新：看不到真实状态时，用观测修正"},
+        {"f": "$$\\mathbb P(Y\\mid do(X=x))=\\sum_z\\mathbb P(Y\\mid X=x,Z=z)\\mathbb P(Z=z)$$", "c": "动作条件预测必须是因果的，不能只是相关"},
+        {"f": "$$\\mathcal L_{\\mathrm{IB}}=I(X;Z)-\\beta I(Z;Y)$$", "c": "状态要压缩，但要保住能预测未来的信息"},
+        {"f": "$$V(b)=\\max_a\\big[r(b,a)+\\gamma\\sum_oP(o\\mid b,a)V(b')\\big]$$", "c": "在信念上做规划：世界模型 + POMDP"}
+      ],
+      "algorithms": [
+        {"name": "Dreamer / RSSM", "math": "隐状态动力学 + 变分推断 + 想象 rollout"},
+        {"name": "Genie / 可交互世界模型", "math": "动作条件视频生成 + 潜变量动力学"},
+        {"name": "V-JEPA / 自监督世界模型", "math": "预测信息 + 表示学习 + 能量模型"},
+        {"name": "基于模型的 RL（MBRL）", "math": "系统辨识 + MPC/值迭代"},
+        {"name": "Neural ODE / SDE 世界模型", "math": "连续时间动力学 + 数值积分"}
+      ],
+      "reading": ["先读 s09n01 动力系统 → s09n04 贝叶斯滤波 → s09n05 POMDP", "再读 s09n02 系统辨识 → s09n03 控制理论", "最后补 s09n06 因果 + s09n07 信息瓶颈 + s09n09 物理约束"],
+      "books": [
+        {"t": "Probabilistic Robotics", "p": "第2–6、14–16章", "id": "7acceef41e"},
+        {"t": "概率机器人", "p": "p10、p439", "id": "91b3d22c2e"},
+        {"t": "常微分方程与动力系统（Tesch）", "p": "p178", "id": "02b2ae48be"}
+      ],
+      "caution": "世界模型不等于视频生成。视频生成只要求「看起来对」，世界模型要求「动作改变未来」这件事在因果上成立。只堆视频模型，不做动作条件/因果，做不出可用的世界模型。"
+    },
+    {
+      "id": "V",
+      "name": "视频生成",
+      "en": "Video Generation",
+      "tagline": "让空间图案随时间连续演化，同时管住画质、一致性和物理",
+      "essence": "视频是 3D 时空体（x, y, t）里的一个信号。生成视频要同时管三件事：每一帧的画质、帧与帧之间的一致性、运动是否符合物理。数学上，它是「随机过程 + SDE + PDE + 信号处理 + 最优传输 + 数值积分」的合体。",
+      "stack": [
+        {"layer": "地基", "items": ["s01n05", "s01n07", "s02n01"]},
+        {"layer": "骨架", "items": ["s10n01", "s10n02", "s10n03", "s10n04", "s10n05"]},
+        {"layer": "专项", "items": ["s10n06", "s10n07", "s10n08", "s10n09", "s05n04", "s06n06"]}
+      ],
+      "chain": [
+        {"f": "$$p(x_{1:T})=\\prod_tp(x_t\\mid x_{<t})$$", "c": "自回归视频预测：下一帧依赖前文"},
+        {"f": "$$dx=\\big[f-g^2\\nabla\\log p_t\\big]dt+g\\,d\\bar w$$", "c": "反向 SDE：从噪声生成视频"},
+        {"f": "$$\\partial_t\\rho+\\nabla\\cdot(\\rho v)=0$$", "c": "连续性方程：像素被运动场带着走，不能凭空消失"},
+        {"f": "$$\\mathcal L_{\\mathrm{CFM}}=\\mathbb E\\|v_\\theta(t,x_t)-(x_1-x_0)\\|^2$$", "c": "流匹配：学一条从噪声到视频的直线路径"},
+        {"f": "$$x_{t-\\Delta t}=x_t-\\Delta t\\,v_\\theta+\\tfrac{\\Delta t^2}{2}\\dot v_\\theta$$", "c": "少步采样：数值积分/蒸馏"}
+      ],
+      "algorithms": [
+        {"name": "Sora / Veo 类时空扩散", "math": "3D VAE + DiT + 时空注意力"},
+        {"name": "Video Flow Matching", "math": "条件流匹配 + rectified flow"},
+        {"name": "自回归视频生成", "math": "时序马尔可夫 + 离散 token"},
+        {"name": "视频预测/世界模型", "math": "动力系统 + 潜变量 rollout"},
+        {"name": "物理仿真视频", "math": "Navier–Stokes + 可微仿真"}
+      ],
+      "reading": ["先读 s10n01 随机过程 → s10n02 SDE → s10n07 最优传输", "再读 s10n03 PDE + s10n06 连续介质力学", "最后补 s10n05 信号处理 + s10n08 数值积分 + s10n09 时空几何"],
+      "books": [
+        {"t": "Stochastic Differential Equations（Øksendal）", "p": "p20", "id": "5f6caefb5f"},
+        {"t": "应用偏微分方程讲义（姜礼尚）", "p": "p189", "id": "85991742f0"},
+        {"t": "数学手册（原书第10册）", "p": "p1595（小波）", "id": "b982ef9b5d"}
+      ],
+      "caution": "视频生成最容易犯的错是「只堆时空注意力，不管物理」。短片段看起来对，长视频就漂。真正难的是时间一致性和运动合理性，不是单帧画质。"
+    },
+    {
+      "id": "G",
+      "name": "3D 生成",
+      "en": "3D Generation",
+      "tagline": "从几个视角或一句话，造出一个可渲染、几何正确、拓扑完整的三维世界",
+      "essence": "3D 生成的核心不是「画得像」，而是「几何对」：相机要对、旋转要对、曲面要光顺、拓扑不能错、渲染要可微。它要射影几何管相机，李群管旋转，微分几何管曲面，计算几何管网格，拓扑管洞，PDE 管水平集，数值优化管 BA。",
+      "stack": [
+        {"layer": "地基", "items": ["s01n01", "s01n07", "s04n01"]},
+        {"layer": "骨架", "items": ["s04n03", "s04n10", "s11n01", "s11n02", "s11n03"]},
+        {"layer": "专项", "items": ["s11n04", "s11n05", "s11n06", "s11n07", "s11n08", "s11n09"]}
+      ],
+      "chain": [
+        {"f": "$$x\\sim K[R\\mid t]X$$", "c": "相机投影：3D 怎么变成 2D"},
+        {"f": "$$x'^{\\top}Fx=0$$", "c": "极线约束：同一个点在两个视角里的关系"},
+        {"f": "$$R\\leftarrow R\\exp(\\delta\\omega^\\wedge)$$", "c": "李代数更新：旋转永远合法"},
+        {"f": "$$\\min\\sum\\rho\\big(\\|\\pi(R_iX_j+t_i)-x_{ij}\\|^2\\big)$$", "c": "Bundle Adjustment：同时优化相机和 3D 点"},
+        {"f": "$$\\partial_t\\phi+V|\\nabla\\phi|=0$$", "c": "水平集/曲率流：曲面像肥皂膜一样演化"}
+      ],
+      "algorithms": [
+        {"name": "3DGS / NeRF", "math": "可微渲染 + 射影几何 + 密度场"},
+        {"name": "多视角扩散（MVSD）", "math": "多视图几何 + 扩散模型"},
+        {"name": "文本到 3D", "math": "跨模态对齐 + 形状分布 + 可微渲染"},
+        {"name": "SfM / SLAM", "math": "多视图几何 + BA + 李群"},
+        {"name": "Mesh 生成/重建", "math": "计算几何 + 拓扑 + 变分法"}
+      ],
+      "reading": ["先读 s04n03 射影几何 → s04n10 多视图几何 → s11n01", "再读 s04n06 李群 → s04n07 李代数 → s11n03", "最后补 s11n02 微分几何 + s11n04 计算几何 + s11n05 拓扑 + s11n08 BA"],
+      "books": [
+        {"t": "视觉SLAM十四讲", "p": "p8、p26、p225", "id": "c37254dc22"},
+        {"t": "旋量代数与李群、李代数（戴建生）", "p": "p369", "id": "9263fd307f"},
+        {"t": "简明微分几何", "p": "p154（曲率）", "id": "4421b2cad1"}
+      ],
+      "caution": "3D 生成最容易「看起来像但转一圈就崩」。单视角生成可以靠 2D 先验糊弄，多视角一致就必须真的懂几何。拓扑错误（该有的洞没了）是硬伤，不是画质问题。"
+    },
+    {
+      "id": "M",
+      "name": "多模态生成",
+      "en": "Multimodal Generation",
+      "tagline": "不要只建模每个模态，要建模它们「一起出现」的联合分布",
+      "essence": "多模态的关键不是「把图编码成向量再拼起来」，而是理解模态之间的统计依赖：文本说猫，图像里就该有猫；视频里猫会动；3D 里猫有形状。数学上，这要求联合分布、互信息、跨模态对齐、Copula 依赖结构和张量表示。",
+      "stack": [
+        {"layer": "地基", "items": ["s01n05", "s01n04", "s05n08"]},
+        {"layer": "骨架", "items": ["s12n01", "s12n02", "s12n03", "s12n04"]},
+        {"layer": "专项", "items": ["s12n05", "s12n06", "s12n07", "s12n08", "s12n09", "s12n10", "s05n09", "s05n10"]}
+      ],
+      "chain": [
+        {"f": "$$p(x_{\\text{text}},x_{\\text{image}},x_{\\text{video}},x_{\\text{3d}})$$", "c": "联合分布：多模态的母对象"},
+        {"f": "$$I(X;Y)=H(X)-H(X\\mid Y)$$", "c": "互信息：两个模态共享多少信息"},
+        {"f": "$$W_2^2(\\mu_{\\text{img}},\\nu_{\\text{text}})=\\inf_\\gamma\\int\\|u-v\\|^2d\\gamma$$", "c": "最优传输：把两个模态分布搬到一起"},
+        {"f": "$$F(x_1,\\dots,x_d)=C(F_1(x_1),\\dots,F_d(x_d))$$", "c": "Copula：边缘分布 + 依赖结构"},
+        {"f": "$$\\mathcal L_{\\text{InfoNCE}}=-\\log\\frac{\\exp(q^{\\top}k_+/\\tau)}{\\sum_j\\exp(q^{\\top}k_j/\\tau)}$$", "c": "对比学习：最大化互信息的下界"}
+      ],
+      "algorithms": [
+        {"name": "CLIP / ALIGN", "math": "对比学习 + 互信息 + 共享表示"},
+        {"name": "文本到图像/视频/3D", "math": "条件生成 + 扩散/flow + 跨模态对齐"},
+        {"name": "多模态 LLM", "math": "投影层 + 联合概率 + 表示对齐"},
+        {"name": "音视频联合生成", "math": "时空同步 + 互信息 + Copula"},
+        {"name": "跨模态检索", "math": "Wasserstein/对比损失 + 最近邻"}
+      ],
+      "reading": ["先读 s12n01 联合概率 → s12n02 条件概率 → s12n03 互信息", "再读 s12n04 最优传输 → s12n08 表示学习", "最后补 s12n05 Copula + s12n06 信息几何 + s12n07 张量"],
+      "books": [
+        {"t": "概率论与数理统计（同济）", "p": "p33", "id": "9fe713831d"},
+        {"t": "机器人学状态估计", "p": "p23（熵）", "id": "65ab417f04"},
+        {"t": "深度学习之美", "p": "p680（表示学习）", "id": "7059aee4a2"}
+      ],
+      "caution": "多模态最常见的伪方法是「各自编码，然后拼接/相加」。这只能建模边缘分布，抓不住依赖。真正要问的是：给定一个模态，另一个模态的条件分布怎么变？"
+    },
+    {
+      "id": "L",
+      "name": "LLM（大语言模型）",
+      "en": "Large Language Models",
+      "tagline": "把语言建模写成算子链 + 条件计算 + 搜索",
+      "essence": "LLM 表面上是「预测下一个词」，数学上是「在高维空间里做条件概率估计 + 大规模优化 + 近似推理」。概率论给出自回归分解，信息论给出交叉熵损失，矩阵/谱理论给出注意力和稳定性，随机矩阵解释缩放，信息几何解释自然梯度，稀疏优化解释 MoE。",
+      "stack": [
+        {"layer": "地基", "items": ["s01n01", "s01n05", "s01n06", "s07n03"]},
+        {"layer": "骨架", "items": ["s13n01", "s13n02", "s13n03", "s13n04", "s13n06"]},
+        {"layer": "专项", "items": ["s13n05", "s13n07", "s13n08", "s13n09", "s13n10", "s08n06", "s08n07"]}
+      ],
+      "chain": [
+        {"f": "$$p(x)=\\prod_tp(x_t\\mid x_{<t})$$", "c": "自回归分解：语言模型的母公式"},
+        {"f": "$$\\mathcal L=-\\frac1N\\sum_t\\log p_\\theta(x_t\\mid x_{<t})$$", "c": "交叉熵：训练损失"},
+        {"f": "$$A=U\\Sigma V^{\\top},\\qquad A_k=\\sum_{i\\le k}\\sigma_iu_iv_i^{\\top}$$", "c": "SVD/低秩：LoRA 与压缩"},
+        {"f": "$$\\|A\\|_2=\\sigma_{\\max}(A)$$", "c": "谱范数：训练稳定性"},
+        {"f": "$$L(N,D)=E+AN^{-\\alpha}+BD^{-\\beta}$$", "c": "Scaling law：规模规划"}
+      ],
+      "algorithms": [
+        {"name": "GPT / LLaMA 类 Transformer", "math": "自回归 + 注意力（核回归）+ 残差"},
+        {"name": "LoRA / QLoRA", "math": "低秩分解 + 量化"},
+        {"name": "MoE", "math": "稀疏激活 + 路由 + 负载均衡"},
+        {"name": "RLHF / DPO / GRPO", "math": "KL 正则 + 密度比 + 策略梯度"},
+        {"name": "长上下文 / SSM", "math": "谱理论 + 状态空间 + 线性 ODE 离散化"}
+      ],
+      "reading": ["先读 s13n01 自回归 → s13n02 信息论 → s13n03 SVD", "再读 s13n04 谱 → s13n06 优化 → s13n07 Scaling", "最后补 s13n08 信息几何 + s13n09 MoE + s13n10 表达能力"],
+      "books": [
+        {"t": "Gilbert Strang 线性代数导论", "p": "p377（SVD）", "id": "f10de0fed7"},
+        {"t": "深度学习之美", "p": "p265（Adam）", "id": "7059aee4a2"},
+        {"t": "Encyclopedia of Mathematical Physics", "p": "p779（随机矩阵）", "id": "b22b29cac2"}
+      ],
+      "caution": "LLM 的数学不是「一个 loss 打天下」。同一个交叉熵，背后是自回归分解、KL、率失真、最大似然四条线。理解它们的关系，比记住公式重要。"
+    },
+    {
+      "id": "C",
+      "name": "Coding LLM（代码大模型）",
+      "en": "Coding LLMs",
+      "tagline": "代码是「有语法、有语义、可验证」的离散对象",
+      "essence": "Coding LLM 和视频/3D 的数学差别最大：代码不是连续信号，而是离散结构。它要图论理解控制流/依赖，要形式语言和自动机理解语法，要数理逻辑和类型理论理解「程序对不对」，要组合优化做搜索和修复，要贝叶斯决策在不确定下选动作。最值得研究的三件套是：代码生成 + 程序验证 + 强化学习。",
+      "stack": [
+        {"layer": "地基", "items": ["s14n01", "s14n05", "s07n06"]},
+        {"layer": "骨架", "items": ["s14n02", "s14n03", "s14n04", "s14n06"]},
+        {"layer": "专项", "items": ["s14n07", "s14n08", "s14n09", "s14n10", "s14n11", "s15n01"]}
+      ],
+      "chain": [
+        {"f": "$$L(G)=\\{w\\in\\Sigma^\\star:S\\Rightarrow^\\star w\\}$$", "c": "形式语言：代码的语法"},
+        {"f": "$$\\{P\\}C\\{Q\\}$$", "c": "Hoare 三元组：程序正确性"},
+        {"f": "$$\\mathrm{wp}(x:=e,Q)=Q[x\\leftarrow e]$$", "c": "最弱前置条件：反向推理"},
+        {"f": "$$f(n)=g(n)+h(n)$$", "c": "A*：在离散空间里搜修复路径"},
+        {"f": "$$a^\\star=\\arg\\max_a\\mathbb E_{p(\\theta\\mid D)}[U(a,\\theta)]$$", "c": "贝叶斯决策：Agent 选动作"}
+      ],
+      "algorithms": [
+        {"name": "Codex / StarCoder 类", "math": "自回归 + 语法约束 + 长上下文"},
+        {"name": "CodeRL / RLEF", "math": "RL + 编译/测试反馈"},
+        {"name": "AlphaCode 类搜索", "math": "组合搜索 + 采样 + 过滤"},
+        {"name": "程序验证 Agent", "math": "Hoare 逻辑 + 模型检测 + SMT"},
+        {"name": "类型引导生成", "math": "类型理论 + 约束求解"}
+      ],
+      "reading": ["先读 s14n01 离散数学 → s14n02 图论 → s14n03 形式语言", "再读 s14n05 数理逻辑 → s14n07 程序语义 → s14n08 形式化验证", "最后补 s14n09 组合优化 + s14n11 贝叶斯决策 + s15n01 MDP"],
+      "books": [
+        {"t": "GTM053 A Course in Mathematical Logic", "p": "p17", "id": "8239b1ae13"},
+        {"t": "运筹学（本科第4版）", "p": "p216（图论）", "id": "80b0a0cc44"},
+        {"t": "数学手册（原书第10册）", "p": "p1585（离散数学）", "id": "b982ef9b5d"}
+      ],
+      "caution": "Coding LLM 最容易只做「生成」不做「验证」。代码和自然语言最大的区别是：它可以编译、可以跑测试、可以形式化证明。这些可验证信号才是 Coding LLM 的真正护城河。"
+    },
+    {
+      "id": "R",
+      "name": "强化学习",
+      "en": "Reinforcement Learning",
+      "tagline": "在「动作会改变未来」的世界里做序贯决策",
+      "essence": "RL 的数学骨架是：MDP 描述环境，Bellman 方程把长期回报拆成递归，动态规划/值迭代求解，策略梯度在策略空间里优化，最优控制给出连续时间版本，博弈论处理多智能体，因果推断处理反事实，最优传输把策略看成占用测度。",
+      "stack": [
+        {"layer": "地基", "items": ["s01n05", "s07n01", "s07n03"]},
+        {"layer": "骨架", "items": ["s15n01", "s15n02", "s15n03", "s15n06"]},
+        {"layer": "专项", "items": ["s15n04", "s15n05", "s15n07", "s15n08", "s15n09", "s15n10", "s15n11", "s15n12"]}
+      ],
+      "chain": [
+        {"f": "$$V^\\pi(s)=\\mathbb E_\\pi\\Big[\\sum_t\\gamma^tr_t\\mid s_0=s\\Big]$$", "c": "值函数：长期回报的期望"},
+        {"f": "$$V^\\star(s)=\\max_a\\big[r+\\gamma\\sum_{s'}P(s'\\mid s,a)V^\\star(s')\\big]$$", "c": "Bellman 最优方程：动态规划的核心"},
+        {"f": "$$\\nabla_\\theta J=\\mathbb E\\big[\\sum_t\\nabla\\log\\pi_\\theta(a_t\\mid s_t)R\\big]$$", "c": "策略梯度：REINFORCE/PPO 的母公式"},
+        {"f": "$$0=\\max_a\\{r+\\nabla V\\cdot f+\\partial_tV\\}$$", "c": "HJB：连续时间最优控制"},
+        {"f": "$$\\rho^\\pi(s,a)=(1-\\gamma)\\sum_t\\gamma^tP(s_t,a_t)$$", "c": "占用测度：策略的几何表示"}
+      ],
+      "algorithms": [
+        {"name": "DQN / Rainbow", "math": "Bellman + 值函数逼近 + 经验回放"},
+        {"name": "PPO / GRPO", "math": "策略梯度 + 信任域/裁剪 + 优势估计"},
+        {"name": "SAC / 最大熵 RL", "math": "熵正则 + 软值函数"},
+        {"name": "MBRL / Dreamer", "math": "世界模型 + 想象 rollout + 值迭代"},
+        {"name": "RLHF / 偏好优化", "math": "KL 正则 + Bradley–Terry + 密度比"}
+      ],
+      "reading": ["先读 s15n01 MDP → s15n02 Bellman → s15n03 马尔可夫链", "再读 s15n06 策略梯度 → s15n07 约束 RL", "最后补 s15n04 HJB + s15n05 博弈 + s15n09 反事实 + s15n10 占用测度"],
+      "books": [
+        {"t": "Reinforcement Learning: State of the Art", "p": "p48、p225", "id": "03fcc77557"},
+        {"t": "概率机器人", "p": "p508（MDP）", "id": "91b3d22c2e"},
+        {"t": "最优控制理论简明教程（雍炯敏）", "p": "p199–202（HJB）", "id": "578c77fde6"}
+      ],
+      "caution": "RL 不是「调 reward 就行」。奖励设计、约束、探索、反事实评估，每一个都是数学问题。只调 reward 不做约束/因果，很容易 reward hacking。"
+    }
+  ]
+}

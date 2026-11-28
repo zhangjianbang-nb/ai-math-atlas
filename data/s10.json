@@ -1,0 +1,118 @@
+{
+  "id": "s10",
+  "num": "10",
+  "title": "视频生成（Video Generation）",
+  "subtitle": "让「空间图案」随时间连续地演化",
+  "intro": "视频 = 3D 时空体（x, y, t）里的一个信号。生成视频要同时管住三件事：空间画质、时间一致、物理合理。所以它要随机过程描述帧间依赖，要 SDE/ODE 做扩散采样，要 PDE 和连续介质力学约束运动，要信号处理管多尺度频率，要最优传输选概率路径。",
+  "nodes": [
+    {
+      "name": "随机过程（时间序列）",
+      "alias": "时间序列、时空随机过程",
+      "plain": "视频是时间序列：帧与帧之间有随机性，也有连续性。马尔可夫/自回归过程说「下一帧只依赖前几帧」，这是视频预测和自回归视频生成的基本假设。",
+      "math": "时间序列、AR 过程、马尔可夫链、平稳性、自相关、时空随机过程。",
+      "formula": "$$p(x_{1:T})=\\prod_{t=1}^Tp(x_t\\mid x_{<t}),\\qquad \\operatorname{Corr}(x_t,x_{t+k})=\\rho^k$$",
+      "use": ["V", "W"],
+      "how": "自回归视频生成；视频预测；世界模型的帧 rollout；时序一致性建模。",
+      "books": [
+        {"t": "随机过程及其应用（刘次华）", "p": "p4", "id": "89d8eae2a9"}
+      ]
+    },
+    {
+      "name": "随机微分方程（SDE）",
+      "alias": "SDE",
+      "plain": "视频扩散模型把「加噪—去噪」看成一条随机路径。SDE 给出连续时间的统一写法：前向是加噪，反向是去噪，采样就是解一个反向 SDE。",
+      "math": "前向/反向 SDE、Fokker–Planck、score、概率流 ODE、Girsanov。",
+      "formula": "$$dx=f(x,t)dt+g(t)dw,\\qquad dx=\\big[f-g^2\\nabla_x\\log p_t(x)\\big]dt+g\\,d\\bar w$$",
+      "use": ["V", "W"],
+      "how": "视频扩散（Sora/Veo 类）；时空 latent diffusion；视频超分/修复；世界模型的随机 rollout。",
+      "books": [
+        {"t": "Stochastic Differential Equations（Øksendal）", "p": "p20", "id": "5f6caefb5f"},
+        {"t": "Applied Stochastic Analysis", "p": "p192（Fokker–Planck）", "id": "8b4cac626e"}
+      ]
+    },
+    {
+      "name": "PDE（输运/连续性）",
+      "alias": "输运方程、连续性方程",
+      "plain": "光流/运动场满足连续性方程：像素被速度场带着走，物质不凭空出现或消失。视频生成要保证这种「物质守恒」，否则会出现物体凭空变形/消失。",
+      "math": "连续性方程、输运方程、特征线、光流约束、Navier–Stokes。",
+      "formula": "$$\\partial_t\\rho+\\nabla\\cdot(\\rho v)=0,\\qquad I_t+\\nabla I\\cdot v=0$$",
+      "use": ["V", "W"],
+      "how": "光流估计；视频生成的运动一致性损失；物理仿真视频；世界模型的流体/刚体。",
+      "books": [
+        {"t": "应用偏微分方程讲义（姜礼尚）", "p": "p189（流体）", "id": "85991742f0"}
+      ]
+    },
+    {
+      "name": "动力系统（轨迹）",
+      "alias": "运动轨迹、状态演化",
+      "plain": "视频就是一条轨迹：每一帧是状态，帧间是转移。稳定性/吸引子决定长视频会不会漂成噪声；分岔决定动作切换时画面会不会突变。",
+      "math": "轨迹、相空间、稳定性、吸引子、分岔、混沌。",
+      "formula": "$$x_{t+1}=F(x_t),\\qquad \\text{长程稳定性由 }DF\\text{ 的谱半径决定}$$",
+      "use": ["V", "W"],
+      "how": "长视频生成；视频预测；动作条件视频；世界模型的轨迹 rollout。",
+      "books": [
+        {"t": "常微分方程与动力系统（Tesch）", "p": "p178", "id": "02b2ae48be"}
+      ]
+    },
+    {
+      "name": "信号处理（傅里叶/小波）",
+      "alias": "傅里叶、小波、频谱",
+      "plain": "视频同时在空间和时间上有频率：低频是大轮廓/慢动作，高频是细节/快动作。小波多尺度适合「先粗后细」的金字塔式生成。",
+      "math": "3D 傅里叶变换、时空频谱、小波多分辨率、滤波、采样。",
+      "formula": "$$\\hat x(\\omega_x,\\omega_y,\\omega_t)=\\iiint x(u,v,t)e^{-i(\\omega_xu+\\omega_yv+\\omega_tt)}\\,du\\,dv\\,dt$$",
+      "use": ["V"],
+      "how": "视频多尺度生成；时域一致性滤波；视频压缩；频域运动建模。",
+      "books": [
+        {"t": "数学手册（原书第10册）", "p": "p1595（小波）", "id": "b982ef9b5d"}
+      ]
+    },
+    {
+      "name": "连续介质力学",
+      "alias": "流体、弹性、形变",
+      "plain": "真实视频里的水、烟、布料、人体都服从连续介质力学。学这些方程能让生成更物理：水会流、布会皱、肉会变形。",
+      "math": "应变/应力、本构、Navier–Stokes、弹性动力学、形变梯度。",
+      "formula": "$$\\partial_tv+(v\\cdot\\nabla)v=-\\nabla p/\\rho+\\nu\\Delta v,\\qquad \\nabla\\cdot v=0$$",
+      "use": ["V", "W"],
+      "how": "物理仿真数据；视频生成的流体/布料先验；世界模型的物理约束；3D 人体形变。",
+      "books": [
+        {"t": "应用偏微分方程讲义（姜礼尚）", "p": "p198、p212", "id": "85991742f0"}
+      ]
+    },
+    {
+      "name": "最优传输",
+      "alias": "概率路径、Wasserstein",
+      "plain": "从噪声分布到视频分布，中间要选一条「最省力」的概率路径。Flow Matching 就是直接学这条路：给定起点和终点，学一个速度场把噪声推成视频。",
+      "math": "Wasserstein 距离、Benamou–Brenier、条件流匹配、rectified flow。",
+      "formula": "$$\\mathcal L_{\\mathrm{CFM}}=\\mathbb E_{t,x_0,x_1}\\big\\|v_\\theta(t,x_t)-(x_1-x_0)\\big\\|^2,\\qquad x_t=(1-t)x_0+tx_1$$",
+      "use": ["V", "G", "M"],
+      "how": "视频 Flow Matching；rectified flow 少步采样；视频编辑的分布搬运；3D→视频的跨域生成。",
+      "books": [
+        {"t": "Probability Theory", "p": "p632（Wasserstein）", "id": "db719d4224"}
+      ]
+    },
+    {
+      "name": "数值分析（ODE 求解）",
+      "alias": "ODE Solver、误差控制",
+      "plain": "扩散采样就是解 ODE/SDE。步长、阶数、误差控制决定画质和速度：DDIM 是重排后的隐式 Euler，DPM-Solver 是高阶求解器。",
+      "math": "Euler/RK、隐式法、自适应步长、误差估计、收敛阶、蒸馏。",
+      "formula": "$$x_{t-\\Delta t}=x_t-\\Delta t\\,v_\\theta(x_t,t)+\\frac{\\Delta t^2}{2}\\dot v_\\theta+\\cdots$$",
+      "use": ["V", "G"],
+      "how": "视频扩散的少步采样；一致性模型/蒸馏；实时视频生成；ODE 求解器选择。",
+      "books": [
+        {"t": "偏微分方程数值解（莫顿）", "p": "p231", "id": "917f5c4850"}
+      ]
+    },
+    {
+      "name": "时空几何",
+      "alias": "运动场、光流、时空变换",
+      "plain": "视频可以看成 3D 时空体（x, y, t）里的一个曲面/体积；光流是时空中的运动切向量。时空几何把「空间形状」和「时间演化」统一成一个对象。",
+      "math": "时空流形、光流场、时空变形、时空注意力、4D 表示。",
+      "formula": "$$\\Phi:(x,y,t)\\mapsto(x+u,y+v,t+1),\\qquad \\text{4D 场}:\\ f(x,y,z,t)$$",
+      "use": ["V", "G", "W"],
+      "how": "4D 生成（3D+时间）；视频的时空 transformer；世界模型的 4D 状态；运动一致性。",
+      "books": [
+        {"t": "视觉SLAM十四讲", "p": "p8（多视图）", "id": "c37254dc22"}
+      ]
+    }
+  ]
+}

@@ -1,0 +1,112 @@
+{
+  "id": "s02",
+  "num": "02",
+  "title": "概率与随机数学",
+  "subtitle": "从「一次随机」到「随时间、随空间连续地随机」",
+  "intro": "基础概率只讲一个随机变量。真实世界里的随机是连成片的：时间上一秒接一秒，空间上一个像素挨一个像素。这一层把「随机」升级成过程、场和微分方程，是扩散模型、视频、世界模型和 RL 的共同发动机。",
+  "nodes": [
+    {
+      "name": "随机过程",
+      "alias": "Markov Process、Poisson Process",
+      "plain": "一串随机事件随时间往前走。马尔可夫性质是「下一步只看现在，不翻旧账」；泊松过程是「稀有事件一件件来」的计数模型。视频的下一帧、RL 的下一步状态，都天然是随机过程。",
+      "math": "随机过程 $\\{X_t\\}$、马尔可夫性、转移概率、泊松过程、停时、鞅。",
+      "formula": "$$\\mathbb P(X_{t+1}\\mid X_t,\\dots,X_0)=\\mathbb P(X_{t+1}\\mid X_t),\\qquad \\mathbb P(N_t=k)=\\frac{(\\lambda t)^k e^{-\\lambda t}}{k!}$$",
+      "use": ["V", "W", "R"],
+      "how": "视频自回归生成把帧序列建成马尔可夫链；RL 的环境转移是马尔可夫过程；世界模型的 rollout 是随机动力系统的采样。",
+      "books": [
+        {"t": "随机过程及其应用（刘次华）", "p": "p4、p92（马尔可夫链）", "id": "89d8eae2a9"}
+      ]
+    },
+    {
+      "name": "随机分析",
+      "alias": "Itô 积分、Itô 公式",
+      "plain": "布朗运动的路径到处不可导，普通微积分没法直接算。Itô 积分就是给这种路径定义「积分」，Itô 公式是随机版的链式法则——比普通链式法则多出一个二阶修正项，因为噪声的平方不能忽略。",
+      "math": "布朗运动、二次变差、Itô 积分、Itô 公式、鞅表示。",
+      "formula": "$$dX_t=\\mu\\,dt+\\sigma\\,dW_t,\\qquad df(X_t)=\\Big(f_t+\\mu f_x+\\tfrac12\\sigma^2 f_{xx}\\Big)dt+\\sigma f_x\\,dW_t$$",
+      "use": ["V", "W"],
+      "how": "扩散模型的前向过程是 Itô SDE；score matching 的推导要用 Itô 公式；随机最优控制（RL 连续时间版）也用它。",
+      "books": [
+        {"t": "Stochastic Differential Equations（Øksendal）", "p": "p20、p352", "id": "5f6caefb5f"},
+        {"t": "Probability Theory", "p": "p562（Itô 积分）", "id": "db719d4224"}
+      ]
+    },
+    {
+      "name": "随机微分方程",
+      "alias": "SDE、随机动力系统",
+      "plain": "给微分方程加噪声。前向是「一点点加噪，把数据变成纯噪声」，反向是「一点点去噪，把噪声变回数据」——扩散模型就是一对 SDE。",
+      "math": "SDE 的存在唯一性、强解/弱解、Fokker–Planck 方程、逆向时间 SDE、Girsanov 定理。",
+      "formula": "$$dX_t=f(X_t,t)\\,dt+g(t)\\,dW_t,\\qquad dX_t=\\Big[f-g^2\\nabla\\log p_t\\Big]dt+g\\,d\\bar W_t$$",
+      "use": ["V", "W", "M"],
+      "how": "DDPM/Score SDE 的连续时间统一写法；Flow Matching 可以看成概率流 ODE；世界模型用 SDE 描述带噪声的状态演化。",
+      "books": [
+        {"t": "Stochastic Differential Equations（Øksendal）", "p": "p20", "id": "5f6caefb5f"},
+        {"t": "Applied Stochastic Analysis", "p": "第8章 Fokker–Planck", "id": "8b4cac626e"}
+      ]
+    },
+    {
+      "name": "随机场",
+      "alias": "Gaussian Random Field、随机场",
+      "plain": "不是随时间变，而是随空间变的一整片随机数。相邻的点相关，隔得远的点独立；高斯随机场就是「每一点都高斯，而且联合起来也高斯」。3D 形状、视频纹理、物理场都可以看成随机场的一次采样。",
+      "math": "随机场、协方差函数、高斯过程/高斯随机场、平稳性与各向同性、Kriging。",
+      "formula": "$$f(x)\\sim\\mathcal{GP}\\big(m(x),k(x,x')\\big),\\qquad \\operatorname{Cov}\\big(f(x),f(x')\\big)=k(x,x')$$",
+      "use": ["G", "V", "W"],
+      "how": "NeRF/3DGS 的不确定性建模；视频纹理的统计先验；物理场生成（风场、温度场）；高斯过程回归用于小样本世界模型。",
+      "books": [
+        {"t": "Encyclopedia of Mathematical Physics", "p": "p792（GRF）", "id": "b22b29cac2"},
+        {"t": "机器人学状态估计", "p": "p41（高斯过程）", "id": "65ab417f04"}
+      ]
+    },
+    {
+      "name": "马尔可夫链",
+      "alias": "MCMC、转移核、遍历性",
+      "plain": "按一套转移规则走来走去，最后会稳定在一个分布上。MCMC 就是故意构造一条链，让它的长期停留比例正好等于你想采样的目标概率。扩散模型的离散化、RL 的策略评估都用它。",
+      "math": "转移核、平稳分布、细致平衡、遍历定理、Metropolis–Hastings、Gibbs 采样。",
+      "formula": "$$\\pi P=\\pi,\\qquad \\pi(x)P(x\\to y)=\\pi(y)P(y\\to x)$$",
+      "use": ["R", "V", "L"],
+      "how": "RL 的策略诱导出一条马尔可夫链，平稳分布给出长期平均奖励；扩散采样是马尔可夫链的连续极限；LLM 的 temperature 采样也是链式转移。",
+      "books": [
+        {"t": "deeplearning_book_en", "p": "p617（MCMC）", "id": "0d6e9d6c08"},
+        {"t": "无人驾驶 Handbook of Intelligent Vehicles", "p": "p1438", "id": "d26d2afd3c"}
+      ]
+    },
+    {
+      "name": "贝叶斯统计",
+      "alias": "Bayesian Inference、Posterior",
+      "plain": "先有信念，看到数据后更新。后验正比于「先验 × 似然」；预测时把参数的不确定性积分掉，而不是只用一个点估计。世界模型的信念更新、贝叶斯 RL、模型校准都是它。",
+      "math": "先验/似然/后验、共轭先验、后验预测分布、可信区间、贝叶斯因子。",
+      "formula": "$$p(\\theta\\mid D)\\propto p(D\\mid\\theta)p(\\theta),\\qquad p(x\\mid D)=\\int p(x\\mid\\theta)p(\\theta\\mid D)\\,d\\theta$$",
+      "use": ["W", "R", "L"],
+      "how": "POMDP 的信念 $b(s)$ 就是后验；贝叶斯 RL 把环境参数也当成随机变量；LLM 的校准/不确定性估计用后验思想。",
+      "books": [
+        {"t": "机器人学状态估计", "p": "p93（贝叶斯滤波）", "id": "65ab417f04"},
+        {"t": "概率机器人", "p": "p10（递归估计）", "id": "91b3d22c2e"}
+      ]
+    },
+    {
+      "name": "大偏差理论",
+      "alias": "Large Deviation、Rate Function",
+      "plain": "研究「小概率但致命」的事件。大偏差原理说：这种概率随样本数指数衰减，衰减速率由一个叫率函数的量决定，而这个量通常是 KL 散度。RL 的罕见失败、采样模型的极端样本、风险敏感优化都靠它。",
+      "math": "Cramér 定理、率函数、Sanov 定理、Varadhan 积分、指数胎紧性。",
+      "formula": "$$I(a)=\\sup_\\theta\\big(\\theta a-\\log\\mathbb E e^{\\theta X}\\big),\\qquad \\mathbb P(\\hat\\mu_n\\in A)\\approx\\exp\\Big(-n\\inf_{\\nu\\in A}\\mathrm{KL}(\\nu\\|\\mu)\\Big)$$",
+      "use": ["R", "V", "L"],
+      "how": "RL 的 reward hacking/崩溃是罕见事件，用大偏差估风险；RLHF 的 KL 预算控制策略偏离的指数速率；采样温度影响极端 token 的概率。",
+      "books": [
+        {"t": "Probability Theory", "p": "p628（大偏差）", "id": "db719d4224"},
+        {"t": "Applied Stochastic Analysis", "p": "p52（Cramér 定理）", "id": "8b4cac626e"}
+      ]
+    },
+    {
+      "name": "随机矩阵理论",
+      "alias": "谱分布、特征值统计",
+      "plain": "元素随机的巨大矩阵，其特征值却服从一个确定性的分布——好像随机性在宏观上被抹平了。半圆律、Marchenko–Pastur 律解释了为什么大模型的权重谱、注意力谱会有普适形状，也解释了为什么某些初始化/缩放能稳住训练。",
+      "math": "Wigner 矩阵、半圆律、样本协方差矩阵、Marchenko–Pastur 律、Stieltjes 变换、自由概率。",
+      "formula": "$$\\rho_{\\mathrm{MP}}(\\lambda)=\\frac{1}{2\\pi\\gamma\\lambda}\\sqrt{(b-\\lambda)(\\lambda-a)},\\qquad a,b=(1\\mp\\sqrt{\\gamma})^2$$",
+      "use": ["L", "W"],
+      "how": "Transformer 权重/注意力矩阵的谱分析；大模型初始化与谱范数控制；Scaling law 的统计物理式解释。",
+      "books": [
+        {"t": "Encyclopedia of Mathematical Physics", "p": "p779、p2439（随机矩阵）", "id": "b22b29cac2"},
+        {"t": "Gilbert Strang 线性代数导论", "p": "p110（特征值）", "id": "f10de0fed7"}
+      ]
+    }
+  ]
+}

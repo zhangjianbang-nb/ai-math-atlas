@@ -1,0 +1,135 @@
+{
+  "id": "s09",
+  "num": "09",
+  "title": "世界模型（World Models）",
+  "subtitle": "让模型在「脑内」推演：状态是什么、怎么变、动作会怎样改变未来",
+  "intro": "世界模型不是视频生成的同义词，也不是 LLM 的同义词。它要有三样东西：一个压缩的内部状态、一个状态如何演化的动力学、一个从状态生成观测的解码器。再加一个动作接口，就成了「想象—决策」的沙盒。数学上，它最像「系统辨识 + 动力系统 + 贝叶斯滤波 + 因果 + 最优控制」的合体。",
+  "nodes": [
+    {
+      "name": "动力系统",
+      "alias": "状态转移、稳定性、吸引子",
+      "plain": "世界模型的第一问题是：状态怎么变？动力系统给你一套描述演化的语言：状态空间、转移函数、稳定点、吸引子。模型 rollout 十步就漂成噪声，往往是动力学不稳定。",
+      "math": "状态空间、离散/连续时间演化、平衡点、Lyapunov 稳定性、吸引子、遍历性。",
+      "formula": "$$s_{t+1}=f_\\theta(s_t,a_t),\\qquad \\dot s=f(s,a),\\qquad \\text{稳定性由 }\\partial f/\\partial s\\text{ 的谱决定}$$",
+      "use": ["W", "V", "R"],
+      "how": "Dreamer/RSSM 的隐状态转移；Genie 的可控世界模型；视频预测的长程漂移；RL 的模型-based rollout。",
+      "books": [
+        {"t": "常微分方程与动力系统（Tesch）", "p": "p178", "id": "02b2ae48be"},
+        {"t": "常微分方程定性与稳定性方法", "p": "p377", "id": "c1437ffb92"}
+      ]
+    },
+    {
+      "name": "系统辨识",
+      "alias": "System Identification、参数估计",
+      "plain": "不知道系统的物理参数，就从「喂进去的输入」和「看到的输出」反推一个能预测的模型。世界模型的训练本质上就是系统辨识：用观测数据拟合状态转移和观测模型。",
+      "math": "参数辨识、最小二乘、极大似然、子空间辨识、可辨识性、激励条件。",
+      "formula": "$$\\hat\\theta=\\arg\\min_\\theta\\sum_t\\big\\|y_t-g_\\theta(x_t,u_t)\\big\\|^2,\\qquad x_{t+1}=f_\\theta(x_t,u_t)$$",
+      "use": ["W", "R"],
+      "how": "从视频/轨迹学世界模型；机器人动力学辨识；RL 的环境模型学习；sim-to-real 的参数校准。",
+      "books": [
+        {"t": "现代控制理论（第3版）", "p": "p15–16（辨识）", "id": "a89b579407"}
+      ]
+    },
+    {
+      "name": "控制理论",
+      "alias": "状态空间、可控性、可观测性",
+      "plain": "状态空间用一组内部变量描述系统；可控性问「你能不能把它推到任意状态」；可观测性问「你能不能从输出反推内部状态」。世界模型要可观测（能从观测推断状态）、要可控（动作能改变未来）。",
+      "math": "状态空间模型、可控性/可观测性秩条件、极点配置、LQR、MPC、反馈线性化。",
+      "formula": "$$\\dot x=Ax+Bu,\\ y=Cx,\\qquad \\operatorname{rank}[B,AB,\\dots,A^{n-1}B]=n,\\qquad \\operatorname{rank}[C;CA;\\dots;CA^{n-1}]=n$$",
+      "use": ["W", "R"],
+      "how": "世界模型的动作接口；基于模型的规划（MPC）；RL 的控制理论视角；机器人/自动驾驶。",
+      "books": [
+        {"t": "现代控制理论（第3版）", "p": "p7、p22、p333", "id": "a89b579407"}
+      ]
+    },
+    {
+      "name": "贝叶斯滤波",
+      "alias": "Kalman Filter、Particle Filter",
+      "plain": "每一步「先预测，再用观测修正」。Kalman 是高斯假设下的最优闭式解；粒子滤波用一堆样本表示任意形状的后验。世界模型的「信念状态」就是滤波器里的后验。",
+      "math": "递归贝叶斯估计、Kalman/EKF/UKF、粒子滤波、重要性采样、重采样。",
+      "formula": "$$b'(s')\\propto O(o\\mid s')\\sum_sT(s'\\mid s,a)b(s),\\qquad K=PH^{\\top}(HPH^{\\top}+R)^{-1}$$",
+      "use": ["W", "R", "V"],
+      "how": "世界模型的隐状态推断；机器人定位/跟踪；视频中的物体状态估计；POMDP 的信念更新。",
+      "books": [
+        {"t": "概率机器人", "p": "p10、p228（粒子滤波）", "id": "91b3d22c2e"},
+        {"t": "Probabilistic Robotics", "p": "p60、p106", "id": "7acceef41e"}
+      ]
+    },
+    {
+      "name": "POMDP",
+      "alias": "部分可观测马尔可夫决策过程",
+      "plain": "你看不到真实状态，只能看到带噪声的观测。最优决策不能只看当前观测，而要看「信念」——对状态的概率分布。世界模型 + POMDP = 在想象中做信念规划。",
+      "math": "POMDP 七元组、信念空间、信念 MDP、观测模型、值迭代/点基近似。",
+      "formula": "$$V(b)=\\max_a\\Big[r(b,a)+\\gamma\\sum_o\\mathbb P(o\\mid b,a)V(b'_{a,o})\\Big]$$",
+      "use": ["W", "R"],
+      "how": "部分可观测环境下的规划；世界模型的信念 rollout；对话/Agent 的隐藏状态推断；机器人 SLAM。",
+      "books": [
+        {"t": "概率机器人", "p": "p439（POMDP）", "id": "91b3d22c2e"},
+        {"t": "Probabilistic Robotics", "p": "p534", "id": "7acceef41e"}
+      ]
+    },
+    {
+      "name": "因果推断",
+      "alias": "Intervention、Counterfactual",
+      "plain": "相关不等于因果。干预是主动改变一个变量看结果；反事实是「如果当时没做这件事会怎样」。世界模型要能回答「我做了 A 会怎样」，这必须是因果的，不能只是相关性。",
+      "math": "结构因果模型、do-算子、后门/前门准则、潜在结果、反事实、工具变量。",
+      "formula": "$$\\mathbb P(Y\\mid do(X=x))=\\sum_z\\mathbb P(Y\\mid X=x,Z=z)\\mathbb P(Z=z),\\qquad \\text{反事实}:\\ Y_x(u)$$",
+      "use": ["W", "R", "L"],
+      "how": "世界模型的动作条件预测；RL 的策略评估/反事实；LLM 的因果推理；多模态因果。",
+      "books": [
+        {"t": "机器人手册（第3卷）", "p": "p544（因果）", "id": "b1f7e302b9"},
+        {"t": "本库无 Pearl 专书", "p": "见总纲 §14.1 与外部经典", "id": ""}
+      ]
+    },
+    {
+      "name": "信息论（预测信息/瓶颈）",
+      "alias": "Predictive Information、Information Bottleneck",
+      "plain": "世界模型要「记住有用的、丢掉没用的」。预测信息衡量过去对未来还能提供多少信息；信息瓶颈在「压缩」和「预测」之间找平衡：表示越短越好，但必须保留能预测未来的部分。",
+      "math": "预测信息、信息瓶颈、率失真、最小充分统计量、$\\mathcal I$-投影。",
+      "formula": "$$\\mathcal L_{\\mathrm{IB}}=I(X;Z)-\\beta I(Z;Y),\\qquad I_{\\mathrm{pred}}=\\lim_{k\\to\\infty}I(S_t;S_{t+k})$$",
+      "use": ["W", "L"],
+      "how": "世界模型的状态压缩；RL 的表示学习；LLM 的上下文压缩；视频的时序信息瓶颈。",
+      "books": [
+        {"t": "Applied Stochastic Analysis", "p": "p52（KL/信息）", "id": "8b4cac626e"},
+        {"t": "机器人学状态估计", "p": "p23（熵）", "id": "65ab417f04"}
+      ]
+    },
+    {
+      "name": "多尺度数学",
+      "alias": "Hierarchical Dynamics、时间尺度分离",
+      "plain": "世界在不同时间尺度上演化：毫秒级的物理、秒级的动作、分钟级的计划。多尺度数学把快慢变量分开：慢变量决定长期趋势，快变量可以平均掉。",
+      "math": "快慢系统、平均化、奇异摄动、多尺度展开、层次动力学、时间尺度分离。",
+      "formula": "$$\\dot x=f(x,y,\\epsilon),\\qquad \\epsilon\\dot y=g(x,y,\\epsilon),\\qquad \\epsilon\\to0\\ \\Rightarrow\\ \\dot x=\\bar f(x)$$",
+      "use": ["W", "V"],
+      "how": "分层世界模型（高层计划/低层物理）；视频的多尺度时间建模；长视频的慢快分离。",
+      "books": [
+        {"t": "常微分方程与动力系统（Tesch）", "p": "p178", "id": "02b2ae48be"}
+      ]
+    },
+    {
+      "name": "物理数学",
+      "alias": "守恒律、对称性、能量约束",
+      "plain": "物理世界有硬约束：能量守恒、动量守恒、对称性。把这些写进模型，模型就不会「凭空造能量」、不会让物体穿墙。Noether 定理说：每一个连续对称性对应一个守恒量。",
+      "math": "Noether 定理、Lagrange/Hamilton 力学、守恒律、对称群、能量函数。",
+      "formula": "$$\\frac{d}{dt}Q=0\\ \\Longleftrightarrow\\ \\text{连续对称性},\\qquad \\mathcal L=T-V,\\qquad \\dot q=\\partial_pH,\\ \\dot p=-\\partial_qH$$",
+      "use": ["W", "V", "G"],
+      "how": "物理约束损失；Hamiltonian 世界模型；视频的物理一致性；3D 物理仿真。",
+      "books": [
+        {"t": "数学物理方法（第三版）", "p": "变分/守恒章节", "id": "26b4f7afc1"},
+        {"t": "Encyclopedia of Mathematical Physics", "p": "p792（场论）", "id": "b22b29cac2"}
+      ]
+    },
+    {
+      "name": "计算数学",
+      "alias": "数值模拟、误差传播、稳定性",
+      "plain": "世界模型要在脑内「跑模拟」，但数值方法会漂移。误差传播和稳定性决定 rollout 能不能撑住几十步：显式法会炸，隐式法稳但慢，谱方法精度高。",
+      "math": "数值积分、稳定性区域、误差传播、Lyapunov 指数、收敛性、可微仿真。",
+      "formula": "$$e_{n+1}\\approx(1+\\Delta t\\,\\lambda)e_n,\\qquad |1+\\Delta t\\,\\lambda|\\le1\\ \\Rightarrow\\ \\text{稳定}$$",
+      "use": ["W", "V"],
+      "how": "世界模型的 rollout 稳定性；可微物理仿真；视频生成的时间积分；长程预测的误差控制。",
+      "books": [
+        {"t": "偏微分方程数值解（莫顿）", "p": "p231", "id": "917f5c4850"}
+      ]
+    }
+  ]
+}
