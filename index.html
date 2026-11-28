@@ -2656,16 +2656,25 @@ footer b{color:#3f4a43}
     });
   });
   /* 深链：允许 #directions / #matrix / #dir-W / #s01n01 直接打开对应视图 */
-  (function(){
+  function jump(el){
+    var root = document.documentElement;
+    var old = root.style.scrollBehavior;
+    root.style.scrollBehavior = 'auto';
+    el.scrollIntoView({block:'start'});
+    root.style.scrollBehavior = old;
+  }
+  function route(){
     var h = (location.hash || '').replace('#', '');
-    if(!h) return;
+    if(!h){ show('atlas'); return; }
     var viewsOk = ['atlas','directions','matrix','path','cross','intuitions','quiz','glossary'];
     if(viewsOk.indexOf(h) >= 0){ show(h); window.scrollTo(0,0); return; }
     if(h.indexOf('dir-') === 0){ show('directions'); }
     else if(/^s\d\dn\d\d$/.test(h)){ show('atlas'); }
     var el = document.getElementById(h);
-    if(el) setTimeout(function(){ el.scrollIntoView({block:'start'}); }, 80);
-  })();
+    if(el) setTimeout(function(){ jump(el); }, 60);
+  }
+  route();
+  window.addEventListener('hashchange', route);
   var q = document.getElementById('q');
   var status = document.getElementById('searchStatus');
   function ph(){ if(q) q.placeholder = window.innerWidth < 900 ? '搜知识点' : '搜：扩散 / 李群 / 世界模型'; }
@@ -2697,6 +2706,17 @@ footer b{color:#3f4a43}
       delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],
       throwOnError:false, ignoredTags:['script','noscript','style','textarea','pre','code']
     });
+  }
+  /* 公式渲染会改变文档高度：渲染完、字体就绪后按深链再定位一次 */
+  function settle(){
+    var h = (location.hash || '').replace('#', '');
+    if(!h || ['atlas','directions','matrix','path','cross','intuitions','quiz','glossary'].indexOf(h) >= 0) return;
+    var el = document.getElementById(h);
+    if(el) jump(el);
+  }
+  setTimeout(settle, 0);
+  if(document.fonts && document.fonts.ready){
+    document.fonts.ready.then(function(){ setTimeout(settle, 60); });
   }
   var obs = new IntersectionObserver(function(entries){
     entries.forEach(function(en){
