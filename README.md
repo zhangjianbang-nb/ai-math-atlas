@@ -9,6 +9,7 @@
 主线是一句话：**Representation → Distribution → Dynamics → Reasoning → Action**。
 
 > 在线浏览：<https://zhangjianbang-nb.github.io/ai-math-atlas/>
+> 仓库地址：<https://github.com/zhangjianbang-nb/ai-math-atlas>
 
 ![首页](screenshots/hero.png)
 
