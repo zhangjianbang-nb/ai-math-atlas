@@ -1,0 +1,47 @@
+{
+ "found": {
+  "2205.11487v1": {
+   "title": "Photorealistic Text-to-Image Diffusion Models with Deep Language Understanding",
+   "authors": [
+    "Chitwan Saharia",
+    "William Chan",
+    "Saurabh Saxena",
+    "Lala Li"
+   ],
+   "published": "2022-05-23"
+  },
+  "2202.00512v2": {
+   "title": "Progressive Distillation for Fast Sampling of Diffusion Models",
+   "authors": [
+    "Tim Salimans",
+    "Jonathan Ho"
+   ],
+   "published": "2022-02-01"
+  },
+  "1711.10561v1": {
+   "title": "Physics Informed Deep Learning (Part I): Data-driven Solutions of Nonlinear Partial Differential Equations",
+   "authors": [
+    "Maziar Raissi",
+    "Paris Perdikaris",
+    "George Em Karniadakis"
+   ],
+   "published": "2017-11-28"
+  },
+  "1703.11008v2": {
+   "title": "Computing Nonvacuous Generalization Bounds for Deep (Stochastic) Neural Networks with Many More Parameters than Training Data",
+   "authors": [
+    "Gintare Karolina Dziugaite",
+    "Daniel M. Roy"
+   ],
+   "published": "2017-03-31"
+  }
+ },
+ "missing": [
+  "1703.11008",
+  "1711.10561",
+  "2202.00512",
+  "2205.11487"
+ ],
+ "requested": 4,
+ "returned": 4
+}

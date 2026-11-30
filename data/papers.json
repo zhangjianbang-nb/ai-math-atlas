@@ -1,0 +1,1460 @@
+{
+ "papers": [
+  {
+   "id": "Jaynes 1957",
+   "title": "Jaynes 1957",
+   "authors": "Jaynes, E. T.",
+   "year": 1957,
+   "venue": "Physical Review",
+   "area": "统计物理与学习",
+   "claim": "最大熵原理：在约束下选择熵最大的分布，导出指数族。",
+   "use": [
+    "L",
+    "R"
+   ],
+   "arxiv": "",
+   "status": "经典文献（非 arXiv）"
+  },
+  {
+   "id": "Hopfield 1982",
+   "title": "Hopfield 1982",
+   "authors": "Hopfield, J. J.",
+   "year": 1982,
+   "venue": "PNAS",
+   "area": "统计物理与学习",
+   "claim": "把联想记忆写成自旋系统的能量极小值，开启神经网络与统计物理的交叉。",
+   "use": [
+    "L",
+    "W"
+   ],
+   "arxiv": "",
+   "status": "经典文献（非 arXiv）"
+  },
+  {
+   "id": "Amit-Gutfreund-Sompolinsky 1985",
+   "title": "Amit-Gutfreund-Sompolinsky 1985",
+   "authors": "Amit, D. J.; Gutfreund, H.; Sompolinsky, H.",
+   "year": 1985,
+   "venue": "Physical Review Letters",
+   "area": "统计物理与学习",
+   "claim": "用自旋玻璃理论算出 Hopfield 网络的存储容量约为 0.138N。",
+   "use": [
+    "L",
+    "W"
+   ],
+   "arxiv": "",
+   "status": "经典文献（非 arXiv）"
+  },
+  {
+   "id": "Gardner 1988",
+   "title": "Gardner 1988",
+   "authors": "Gardner, E.",
+   "year": 1988,
+   "venue": "Journal of Physics A",
+   "area": "统计物理与学习",
+   "claim": "用复本方法计算感知机的存储容量与学习相图。",
+   "use": [
+    "L"
+   ],
+   "arxiv": "",
+   "status": "经典文献（非 arXiv）"
+  },
+  {
+   "id": "Hinton 2002",
+   "title": "Hinton 2002",
+   "authors": "Hinton, G. E.",
+   "year": 2002,
+   "venue": "Neural Computation",
+   "area": "统计物理与学习",
+   "claim": "对比散度：用短链 MCMC 近似受限玻尔兹曼机的梯度。",
+   "use": [
+    "L",
+    "V"
+   ],
+   "arxiv": "",
+   "status": "经典文献（非 arXiv）"
+  },
+  {
+   "id": "Ziebart 2008",
+   "title": "Ziebart 2008",
+   "authors": "Ziebart, B. D. et al.",
+   "year": 2008,
+   "venue": "AAAI",
+   "area": "统计物理与学习",
+   "claim": "最大熵逆强化学习：从示范中恢复一个不引入额外偏好的奖励。",
+   "use": [
+    "R",
+    "W"
+   ],
+   "arxiv": "",
+   "status": "经典文献（非 arXiv）"
+  },
+  {
+   "id": "1410.3831",
+   "title": "An exact mapping between the Variational Renormalization Group and Deep Learning",
+   "authors": "Pankaj Mehta, David J. Schwab",
+   "year": 2014,
+   "venue": "arXiv 2014",
+   "area": "统计物理与学习",
+   "claim": "把变分重整化群与受限玻尔兹曼机的逐层粗粒化写成同一个数学映射。",
+   "use": [
+    "L",
+    "V",
+    "W"
+   ],
+   "arxiv": "1410.3831",
+   "status": "arXiv 元数据已核验"
+  },
+  {
+   "id": "1511.02476",
+   "title": "Statistical physics of inference: Thresholds and algorithms",
+   "authors": "Lenka Zdeborová, Florent Krzakala",
+   "year": 2015,
+   "venue": "Advances in Physics 2016",
+   "area": "统计物理与学习",
+   "claim": "用统计物理的相变与阈值视角统一刻画推断问题的可解性与算法极限。",
+   "use": [
+    "L",
+    "R",
+    "W"
+   ],
+   "arxiv": "1511.02476",
+   "status": "arXiv 元数据已核验"
+  },
+  {
+   "id": "1605.01735",
+   "title": "Machine learning phases of matter",
+   "authors": "Juan Carrasquilla, Roger G. Melko",
+   "year": 2016,
+   "venue": "Nature Physics 2017",
+   "area": "统计物理与学习",
+   "claim": "用监督学习识别物相的序参量，展示机器学习与相变分类的接口。",
+   "use": [
+    "L",
+    "W"
+   ],
+   "arxiv": "1605.01735",
+   "status": "arXiv 元数据已核验"
+  },
+  {
+   "id": "1608.08225",
+   "title": "Why does deep and cheap learning work so well?",
+   "authors": "Henry W. Lin, Max Tegmark, David Rolnick et al.",
+   "year": 2016,
+   "venue": "arXiv 2016",
+   "area": "统计物理与学习",
+   "claim": "从多项式层次结构与局部性论证深层网络为什么能用少量参数逼近复杂函数。",
+   "use": [
+    "L",
+    "V"
+   ],
+   "arxiv": "1608.08225",
+   "status": "arXiv 元数据已核验"
+  },
+  {
+   "id": "2102.06701",
+   "title": "Explaining Neural Scaling Laws",
+   "authors": "Yasaman Bahri, Ethan Dyer, Jared Kaplan et al.",
+   "year": 2021,
+   "venue": "arXiv 2021",
+   "area": "统计物理与学习",
+   "claim": "用数据流形维度与分辨率尺度解释神经 scaling law 的幂律指数。",
+   "use": [
+    "L",
+    "V",
+    "M"
+   ],
+   "arxiv": "2102.06701",
+   "status": "arXiv 元数据已核验"
+  },
+  {
+   "id": "2206.07682",
+   "title": "Emergent Abilities of Large Language Models",
+   "authors": "Jason Wei, Yi Tay, Rishi Bommasani et al.",
+   "year": 2022,
+   "venue": "TMLR 2022",
+   "area": "统计物理与学习",
+   "claim": "系统整理大模型随规模出现的“涌现能力”，并给出评测曲线。",
+   "use": [
+    "L",
+    "C",
+    "M"
+   ],
+   "arxiv": "2206.07682",
+   "status": "arXiv 元数据已核验"
+  },
+  {
+   "id": "2201.02177",
+   "title": "Grokking: Generalization Beyond Overfitting on Small Algorithmic Datasets",
+   "authors": "Alethea Power, Yuri Burda, Harri Edwards et al.",
+   "year": 2022,
+   "venue": "arXiv 2022",
+   "area": "统计物理与学习",
+   "claim": "在小算法数据集上发现 grokking：训练早已插值，泛化却延迟很久才出现。",
+   "use": [
+    "L",
+    "C"
+   ],
+   "arxiv": "2201.02177",
+   "status": "arXiv 元数据已核验"
+  },
+  {
+   "id": "2304.15004",
+   "title": "Are Emergent Abilities of Large Language Models a Mirage?",
+   "authors": "Rylan Schaeffer, Brando Miranda, Sanmi Koyejo et al.",
+   "year": 2023,
+   "venue": "arXiv 2023",
+   "area": "统计物理与学习",
+   "claim": "指出许多“涌现”是评测指标不连续造成的假象，换连续指标后曲线平滑。",
+   "use": [
+    "L",
+    "C"
+   ],
+   "arxiv": "2304.15004",
+   "status": "arXiv 元数据已核验"
+  },
+  {
+   "id": "2301.05217",
+   "title": "Progress measures for grokking via mechanistic interpretability",
+   "authors": "Neel Nanda, Lawrence Chan, Tom Lieberum et al.",
+   "year": 2023,
+   "venue": "arXiv 2023",
+   "area": "统计物理与学习",
+   "claim": "用机制可解释性拆出 grokking 的三个阶段，把它解释成表示与电路的相变。",
+   "use": [
+    "L",
+    "C"
+   ],
+   "arxiv": "2301.05217",
+   "status": "arXiv 元数据已核验"
+  },
+  {
+   "id": "Shannon 1948",
+   "title": "Shannon 1948",
+   "authors": "Shannon, C. E.",
+   "year": 1948,
+   "venue": "Bell System Technical Journal",
+   "area": "信息论与泛化",
+   "claim": "信息论奠基：熵、信道容量与率失真。",
+   "use": [
+    "L",
+    "M"
+   ],
+   "arxiv": "",
+   "status": "经典文献（非 arXiv）"
+  },
+  {
+   "id": "1503.02406",
+   "title": "Deep Learning and the Information Bottleneck Principle",
+   "authors": "Naftali Tishby, Noga Zaslavsky",
+   "year": 2015,
+   "venue": "arXiv 2015",
+   "area": "信息论与泛化",
+   "claim": "把深度网络训练解释为信息瓶颈：压缩输入、保留预测标签的信息。",
+   "use": [
+    "L",
+    "M"
+   ],
+   "arxiv": "1503.02406",
+   "status": "arXiv 元数据已核验"
+  },
+  {
+   "id": "1612.00410",
+   "title": "Deep Variational Information Bottleneck",
+   "authors": "Alexander A. Alemi, Ian Fischer, Joshua V. Dillon et al.",
+   "year": 2016,
+   "venue": "ICLR 2017",
+   "area": "信息论与泛化",
+   "claim": "把信息瓶颈做成可训练的变分目标，给出深度 VIB 的实用形式。",
+   "use": [
+    "L",
+    "M",
+    "W"
+   ],
+   "arxiv": "1612.00410",
+   "status": "arXiv 元数据已核验"
+  },
+  {
+   "id": "1703.11008",
+   "title": "Computing Nonvacuous Generalization Bounds for Deep (Stochastic) Neural Networks with Many More Parameters than Training Data",
+   "authors": "Gintare Karolina Dziugaite, Daniel M. Roy",
+   "year": 2017,
+   "venue": "arXiv 2017",
+   "area": "信息论与泛化",
+   "claim": "用 PAC-Bayes 在过参数化网络上算出非空泛化界，挑战参数量决定泛化的直觉。",
+   "use": [
+    "L"
+   ],
+   "arxiv": "1703.11008",
+   "status": "arXiv 元数据已核验"
+  },
+  {
+   "id": "1705.07809",
+   "title": "Information-theoretic analysis of generalization capability of learning algorithms",
+   "authors": "Aolin Xu, Maxim Raginsky",
+   "year": 2017,
+   "venue": "IEEE Trans. IT 2017",
+   "area": "信息论与泛化",
+   "claim": "用输入与输出之间的互信息给出泛化误差上界，开启信息论泛化分析。",
+   "use": [
+    "L",
+    "R"
+   ],
+   "arxiv": "1705.07809",
+   "status": "arXiv 元数据已核验"
+  },
+  {
+   "id": "1807.03748",
+   "title": "Representation Learning with Contrastive Predictive Coding",
+   "authors": "Aaron van den Oord, Yazhe Li, Oriol Vinyals et al.",
+   "year": 2018,
+   "venue": "arXiv 2018",
+   "area": "信息论与泛化",
+   "claim": "CPC/InfoNCE：用对比预测编码最大化互信息下界，成为对比学习的母体。",
+   "use": [
+    "L",
+    "M",
+    "V"
+   ],
+   "arxiv": "1807.03748",
+   "status": "arXiv 元数据已核验"
+  },
+  {
+   "id": "2001.08361",
+   "title": "Scaling Laws for Neural Language Models",
+   "authors": "Jared Kaplan, Sam McCandlish, Tom Henighan et al.",
+   "year": 2020,
+   "venue": "arXiv 2020",
+   "area": "Scaling 与涌现",
+   "claim": "给出语言模型 loss 随参数量、数据量、算力变化的幂律拟合。",
+   "use": [
+    "L",
+    "C"
+   ],
+   "arxiv": "2001.08361",
+   "status": "arXiv 元数据已核验"
+  },
+  {
+   "id": "2203.15556",
+   "title": "Training Compute-Optimal Large Language Models",
+   "authors": "Jordan Hoffmann, Sebastian Borgeaud, Arthur Mensch et al.",
+   "year": 2022,
+   "venue": "NeurIPS 2022",
+   "area": "Scaling 与涌现",
+   "claim": "Chinchilla：在固定算力下参数与数据应按比例扩张，此前大模型训练不足。",
+   "use": [
+    "L",
+    "C",
+    "M"
+   ],
+   "arxiv": "2203.15556",
+   "status": "arXiv 元数据已核验"
+  },
+  {
+   "id": "JKO 1998",
+   "title": "JKO 1998",
+   "authors": "Jordan, R.; Kinderlehrer, D.; Otto, F.",
+   "year": 1998,
+   "venue": "SIAM J. Math. Anal.",
+   "area": "最优传输",
+   "claim": "把 Fokker–Planck 方程写成 Wasserstein 空间上的梯度流。",
+   "use": [
+    "V",
+    "W"
+   ],
+   "arxiv": "",
+   "status": "经典文献（非 arXiv）"
+  },
+  {
+   "id": "Benamou-Brenier 2000",
+   "title": "Benamou-Brenier 2000",
+   "authors": "Benamou, J.-D.; Brenier, Y.",
+   "year": 2000,
+   "venue": "Numerische Mathematik",
+   "area": "最优传输",
+   "claim": "Wasserstein 距离的动态流体形式，是 flow matching 的数学母体。",
+   "use": [
+    "V",
+    "G"
+   ],
+   "arxiv": "",
+   "status": "经典文献（非 arXiv）"
+  },
+  {
+   "id": "1803.00567",
+   "title": "Computational Optimal Transport",
+   "authors": "Gabriel Peyré, Marco Cuturi",
+   "year": 2018,
+   "venue": "FnT ML 2019",
+   "area": "最优传输",
+   "claim": "计算最优传输的系统教程：Kantorovich、Sinkhorn、Wasserstein 几何。",
+   "use": [
+    "V",
+    "G",
+    "M",
+    "W"
+   ],
+   "arxiv": "1803.00567",
+   "status": "arXiv 元数据已核验"
+  },
+  {
+   "id": "Hyvarinen 2005",
+   "title": "Hyvarinen 2005",
+   "authors": "Hyvärinen, A.",
+   "year": 2005,
+   "venue": "JMLR",
+   "area": "扩散与生成",
+   "claim": "Score matching：不用归一化常数也能学习对数密度的梯度。",
+   "use": [
+    "V",
+    "G"
+   ],
+   "arxiv": "",
+   "status": "经典文献（非 arXiv）"
+  },
+  {
+   "id": "1312.6114",
+   "title": "Auto-Encoding Variational Bayes",
+   "authors": "Diederik P Kingma, Max Welling",
+   "year": 2013,
+   "venue": "ICLR 2014",
+   "area": "扩散与生成",
+   "claim": "VAE：用变分下界与重参数化把隐变量生成模型变得可训练。",
+   "use": [
+    "V",
+    "G",
+    "M"
+   ],
+   "arxiv": "1312.6114",
+   "status": "arXiv 元数据已核验"
+  },
+  {
+   "id": "1406.2661",
+   "title": "Generative Adversarial Networks",
+   "authors": "Ian J. Goodfellow, Jean Pouget-Abadie, Mehdi Mirza et al.",
+   "year": 2014,
+   "venue": "NeurIPS 2014",
+   "area": "扩散与生成",
+   "claim": "GAN：用判别器与生成器的对抗博弈隐式学习数据分布。",
+   "use": [
+    "V",
+    "G",
+    "M"
+   ],
+   "arxiv": "1406.2661",
+   "status": "arXiv 元数据已核验"
+  },
+  {
+   "id": "1503.03585",
+   "title": "Deep Unsupervised Learning using Nonequilibrium Thermodynamics",
+   "authors": "Jascha Sohl-Dickstein, Eric A. Weiss, Niru Maheswaranathan et al.",
+   "year": 2015,
+   "venue": "ICML 2015",
+   "area": "扩散与生成",
+   "claim": "第一次把扩散过程与热力学可逆过程用于深度无监督学习。",
+   "use": [
+    "V",
+    "G",
+    "M"
+   ],
+   "arxiv": "1503.03585",
+   "status": "arXiv 元数据已核验"
+  },
+  {
+   "id": "1505.05770",
+   "title": "Variational Inference with Normalizing Flows",
+   "authors": "Danilo Jimenez Rezende, Shakir Mohamed",
+   "year": 2015,
+   "venue": "ICLR 2016",
+   "area": "扩散与生成",
+   "claim": "Normalizing Flows：用可逆变换堆叠出精确似然的生成模型。",
+   "use": [
+    "V",
+    "G"
+   ],
+   "arxiv": "1505.05770",
+   "status": "arXiv 元数据已核验"
+  },
+  {
+   "id": "2006.11239",
+   "title": "Denoising Diffusion Probabilistic Models",
+   "authors": "Jonathan Ho, Ajay Jain, Pieter Abbeel et al.",
+   "year": 2020,
+   "venue": "NeurIPS 2020",
+   "area": "扩散与生成",
+   "claim": "DDPM：把去噪扩散写成变分下界，给出简洁稳定的训练目标。",
+   "use": [
+    "V",
+    "G",
+    "M"
+   ],
+   "arxiv": "2006.11239",
+   "status": "arXiv 元数据已核验"
+  },
+  {
+   "id": "2011.13456",
+   "title": "Score-Based Generative Modeling through Stochastic Differential Equations",
+   "authors": "Yang Song, Jascha Sohl-Dickstein, Diederik P. Kingma et al.",
+   "year": 2020,
+   "venue": "ICLR 2021",
+   "area": "扩散与生成",
+   "claim": "Score SDE：把扩散模型统一为随机微分方程的前向/反向时间过程。",
+   "use": [
+    "V",
+    "G",
+    "M"
+   ],
+   "arxiv": "2011.13456",
+   "status": "arXiv 元数据已核验"
+  },
+  {
+   "id": "2105.05233",
+   "title": "Diffusion Models Beat GANs on Image Synthesis",
+   "authors": "Prafulla Dhariwal, Alex Nichol",
+   "year": 2021,
+   "venue": "NeurIPS 2021",
+   "area": "扩散与生成",
+   "claim": "系统证明扩散模型在图像生成上可以超过 GAN，并给出架构消融。",
+   "use": [
+    "V",
+    "G"
+   ],
+   "arxiv": "2105.05233",
+   "status": "arXiv 元数据已核验"
+  },
+  {
+   "id": "2112.10752",
+   "title": "High-Resolution Image Synthesis with Latent Diffusion Models",
+   "authors": "Robin Rombach, Andreas Blattmann, Dominik Lorenz et al.",
+   "year": 2021,
+   "venue": "CVPR 2022",
+   "area": "扩散与生成",
+   "claim": "LDM：把扩散搬到潜空间，使高分辨率图像生成变得可负担。",
+   "use": [
+    "V",
+    "G",
+    "M"
+   ],
+   "arxiv": "2112.10752",
+   "status": "arXiv 元数据已核验"
+  },
+  {
+   "id": "2209.15571",
+   "title": "Building Normalizing Flows with Stochastic Interpolants",
+   "authors": "Michael S. Albergo, Eric Vanden-Eijnden",
+   "year": 2022,
+   "venue": "ICLR 2023",
+   "area": "扩散与生成",
+   "claim": "Stochastic Interpolants：用随机插值统一 flow 与 diffusion 的连续时间生成框架。",
+   "use": [
+    "V",
+    "G",
+    "M"
+   ],
+   "arxiv": "2209.15571",
+   "status": "arXiv 元数据已核验"
+  },
+  {
+   "id": "2206.00364",
+   "title": "Elucidating the Design Space of Diffusion-Based Generative Models",
+   "authors": "Tero Karras, Miika Aittala, Timo Aila et al.",
+   "year": 2022,
+   "venue": "NeurIPS 2022",
+   "area": "扩散与生成",
+   "claim": "EDM：把扩散模型的设计空间拆成噪声调度、预处理与采样器三块并系统消融。",
+   "use": [
+    "V",
+    "G"
+   ],
+   "arxiv": "2206.00364",
+   "status": "arXiv 元数据已核验"
+  },
+  {
+   "id": "2210.02747",
+   "title": "Flow Matching for Generative Modeling",
+   "authors": "Yaron Lipman, Ricky T. Q. Chen, Heli Ben-Hamu et al.",
+   "year": 2022,
+   "venue": "ICLR 2023",
+   "area": "扩散与生成",
+   "claim": "Flow Matching：直接回归概率流的速度场，训练目标简单且路径可设计。",
+   "use": [
+    "V",
+    "G",
+    "M"
+   ],
+   "arxiv": "2210.02747",
+   "status": "arXiv 元数据已核验"
+  },
+  {
+   "id": "2209.03003",
+   "title": "Flow Straight and Fast: Learning to Generate and Transfer Data with Rectified Flow",
+   "authors": "Xingchao Liu, Chengyue Gong, Qiang Liu et al.",
+   "year": 2022,
+   "venue": "ICLR 2023",
+   "area": "扩散与生成",
+   "claim": "Rectified Flow：用直线化路径减少采样步数，并给出重流迭代。",
+   "use": [
+    "V",
+    "G"
+   ],
+   "arxiv": "2209.03003",
+   "status": "arXiv 元数据已核验"
+  },
+  {
+   "id": "2204.06125",
+   "title": "Hierarchical Text-Conditional Image Generation with CLIP Latents",
+   "authors": "Aditya Ramesh, Prafulla Dhariwal, Alex Nichol et al.",
+   "year": 2022,
+   "venue": "arXiv 2022",
+   "area": "扩散与生成",
+   "claim": "unCLIP/DALL·E 2：用 CLIP 潜变量做层次化文本条件图像生成。",
+   "use": [
+    "V",
+    "M"
+   ],
+   "arxiv": "2204.06125",
+   "status": "arXiv 元数据已核验"
+  },
+  {
+   "id": "2205.11487",
+   "title": "Photorealistic Text-to-Image Diffusion Models with Deep Language Understanding",
+   "authors": "Chitwan Saharia, William Chan, Saurabh Saxena et al.",
+   "year": 2022,
+   "venue": "NeurIPS 2022",
+   "area": "扩散与生成",
+   "claim": "Imagen：用冻结的大语言模型做文本编码器，强调语言理解对文生图的作用。",
+   "use": [
+    "V",
+    "M"
+   ],
+   "arxiv": "2205.11487",
+   "status": "arXiv 元数据已核验"
+  },
+  {
+   "id": "2202.00512",
+   "title": "Progressive Distillation for Fast Sampling of Diffusion Models",
+   "authors": "Tim Salimans, Jonathan Ho",
+   "year": 2022,
+   "venue": "ICML 2022",
+   "area": "扩散与生成",
+   "claim": "Progressive Distillation：把多步采样器逐轮蒸馏成少步采样器。",
+   "use": [
+    "V",
+    "G"
+   ],
+   "arxiv": "2202.00512",
+   "status": "arXiv 元数据已核验"
+  },
+  {
+   "id": "2303.01469",
+   "title": "Consistency Models",
+   "authors": "Yang Song, Prafulla Dhariwal, Mark Chen et al.",
+   "year": 2023,
+   "venue": "ICML 2023",
+   "area": "扩散与生成",
+   "claim": "Consistency Models：学习把任意噪声时刻直接映射到数据，实现一步/少步生成。",
+   "use": [
+    "V",
+    "G"
+   ],
+   "arxiv": "2303.01469",
+   "status": "arXiv 元数据已核验"
+  },
+  {
+   "id": "2302.00482",
+   "title": "Improving and generalizing flow-based generative models with minibatch optimal transport",
+   "authors": "Alexander Tong, Kilian Fatras, Nikolay Malkin et al.",
+   "year": 2023,
+   "venue": "ICLR 2024",
+   "area": "扩散与生成",
+   "claim": "OT-CFM：用 minibatch 最优传输耦合改善 flow matching 的路径与泛化。",
+   "use": [
+    "V",
+    "G",
+    "M"
+   ],
+   "arxiv": "2302.00482",
+   "status": "arXiv 元数据已核验"
+  },
+  {
+   "id": "Kadanoff 1966",
+   "title": "Kadanoff 1966",
+   "authors": "Kadanoff, L. P.",
+   "year": 1966,
+   "venue": "Physics",
+   "area": "非平衡与 RG",
+   "claim": "块自旋粗粒化：把微观自由度分组，解释临界指数与尺度不变性。",
+   "use": [
+    "V",
+    "W"
+   ],
+   "arxiv": "",
+   "status": "经典文献（非 arXiv）"
+  },
+  {
+   "id": "Wilson 1971",
+   "title": "Wilson 1971",
+   "authors": "Wilson, K. G.",
+   "year": 1971,
+   "venue": "Physical Review B",
+   "area": "非平衡与 RG",
+   "claim": "重整化群：通过尺度变换研究临界现象与普适类。",
+   "use": [
+    "V",
+    "W"
+   ],
+   "arxiv": "",
+   "status": "经典文献（非 arXiv）"
+  },
+  {
+   "id": "Jarzynski 1997",
+   "title": "Jarzynski 1997",
+   "authors": "Jarzynski, C.",
+   "year": 1997,
+   "venue": "Physical Review Letters",
+   "area": "非平衡与 RG",
+   "claim": "非平衡过程的自由能差可以用功的指数平均精确表示。",
+   "use": [
+    "V",
+    "W"
+   ],
+   "arxiv": "",
+   "status": "经典文献（非 arXiv）"
+  },
+  {
+   "id": "Crooks 1999",
+   "title": "Crooks 1999",
+   "authors": "Crooks, G. E.",
+   "year": 1999,
+   "venue": "Physical Review E",
+   "area": "非平衡与 RG",
+   "claim": "涨落定理：正向与反向过程的功分布满足细致平衡式的关系。",
+   "use": [
+    "V",
+    "W"
+   ],
+   "arxiv": "",
+   "status": "经典文献（非 arXiv）"
+  },
+  {
+   "id": "Koopman 1931",
+   "title": "Koopman 1931",
+   "authors": "Koopman, B. O.",
+   "year": 1931,
+   "venue": "PNAS",
+   "area": "动力系统与控制",
+   "claim": "把非线性动力系统的作用写成作用在可观测量上的线性算子。",
+   "use": [
+    "W",
+    "R"
+   ],
+   "arxiv": "",
+   "status": "经典文献（非 arXiv）"
+  },
+  {
+   "id": "Mezic 2005",
+   "title": "Mezic 2005",
+   "authors": "Mezić, I.",
+   "year": 2005,
+   "venue": "Nonlinear Dynamics",
+   "area": "动力系统与控制",
+   "claim": "Koopman 谱分解与模型降维的系统表述。",
+   "use": [
+    "W",
+    "R"
+   ],
+   "arxiv": "",
+   "status": "经典文献（非 arXiv）"
+  },
+  {
+   "id": "Rifai 2011",
+   "title": "Rifai 2011",
+   "authors": "Rifai, S. et al.",
+   "year": 2011,
+   "venue": "ICML",
+   "area": "动力系统与控制",
+   "claim": "Contractive autoencoder：惩罚编码器 Jacobian 范数，让表示对局部扰动不敏感。",
+   "use": [
+    "L",
+    "W"
+   ],
+   "arxiv": "",
+   "status": "经典文献（非 arXiv）"
+  },
+  {
+   "id": "1712.09707",
+   "title": "Deep learning for universal linear embeddings of nonlinear dynamics",
+   "authors": "Bethany Lusch, J. Nathan Kutz, Steven L. Brunton et al.",
+   "year": 2017,
+   "venue": "Nature Communications 2018",
+   "area": "动力系统与控制",
+   "claim": "用自编码器学习 Koopman 不变子空间，把非线性动力学嵌入线性演化。",
+   "use": [
+    "W",
+    "R",
+    "V"
+   ],
+   "arxiv": "1712.09707",
+   "status": "arXiv 元数据已核验"
+  },
+  {
+   "id": "1806.07366",
+   "title": "Neural Ordinary Differential Equations",
+   "authors": "Ricky T. Q. Chen, Yulia Rubanova, Jesse Bettencourt et al.",
+   "year": 2018,
+   "venue": "NeurIPS 2018",
+   "area": "动力系统与控制",
+   "claim": "Neural ODE：把残差网络连续化为常微分方程，用伴随法反向传播。",
+   "use": [
+    "W",
+    "V",
+    "R"
+   ],
+   "arxiv": "1806.07366",
+   "status": "arXiv 元数据已核验"
+  },
+  {
+   "id": "1803.10122",
+   "title": "World Models",
+   "authors": "David Ha, Jürgen Schmidhuber",
+   "year": 2018,
+   "venue": "arXiv 2018",
+   "area": "动力系统与控制",
+   "claim": "World Models：把视觉编码、RNN 动力学与控制器拆开，在想象中训练策略。",
+   "use": [
+    "W",
+    "R"
+   ],
+   "arxiv": "1803.10122",
+   "status": "arXiv 元数据已核验"
+  },
+  {
+   "id": "1912.01603",
+   "title": "Dream to Control: Learning Behaviors by Latent Imagination",
+   "authors": "Danijar Hafner, Timothy Lillicrap, Jimmy Ba et al.",
+   "year": 2019,
+   "venue": "ICLR 2020",
+   "area": "动力系统与控制",
+   "claim": "Dreamer：在潜空间里想象 rollout，用模型预测控制式目标训练策略。",
+   "use": [
+    "W",
+    "R"
+   ],
+   "arxiv": "1912.01603",
+   "status": "arXiv 元数据已核验"
+  },
+  {
+   "id": "1906.01563",
+   "title": "Hamiltonian Neural Networks",
+   "authors": "Sam Greydanus, Misko Dzamba, Jason Yosinski et al.",
+   "year": 2019,
+   "venue": "NeurIPS 2019",
+   "area": "动力系统与控制",
+   "claim": "Hamiltonian NN：让网络学习哈密顿量而不是直接学状态导数，从而保住相空间结构。",
+   "use": [
+    "W",
+    "R"
+   ],
+   "arxiv": "1906.01563",
+   "status": "arXiv 元数据已核验"
+  },
+  {
+   "id": "2003.04630",
+   "title": "Lagrangian Neural Networks",
+   "authors": "Miles Cranmer, Sam Greydanus, Stephan Hoyer et al.",
+   "year": 2020,
+   "venue": "NeurIPS 2020",
+   "area": "动力系统与控制",
+   "claim": "Lagrangian NN：从拉格朗日量出发学习动力学，自动满足能量守恒结构。",
+   "use": [
+    "W",
+    "R"
+   ],
+   "arxiv": "2003.04630",
+   "status": "arXiv 元数据已核验"
+  },
+  {
+   "id": "2301.04104",
+   "title": "Mastering Diverse Domains through World Models",
+   "authors": "Danijar Hafner, Jurgis Pasukonis, Jimmy Ba et al.",
+   "year": 2023,
+   "venue": "arXiv 2023",
+   "area": "动力系统与控制",
+   "claim": "DreamerV3：用固定超参与 symlog/两hot 表示让世界模型跨域稳定训练。",
+   "use": [
+    "W",
+    "R"
+   ],
+   "arxiv": "2301.04104",
+   "status": "arXiv 元数据已核验"
+  },
+  {
+   "id": "2402.15391",
+   "title": "Genie: Generative Interactive Environments",
+   "authors": "Jake Bruce, Michael Dennis, Ashley Edwards et al.",
+   "year": 2024,
+   "venue": "ICML 2024",
+   "area": "动力系统与控制",
+   "claim": "Genie：从无动作标注的视频里学可交互的生成式世界模型。",
+   "use": [
+    "W",
+    "V"
+   ],
+   "arxiv": "2402.15391",
+   "status": "arXiv 元数据已核验"
+  },
+  {
+   "id": "1711.10561",
+   "title": "Physics Informed Deep Learning (Part I): Data-driven Solutions of Nonlinear Partial Differential Equations",
+   "authors": "Maziar Raissi, Paris Perdikaris, George Em Karniadakis et al.",
+   "year": 2017,
+   "venue": "arXiv 2017",
+   "area": "流体与 PDE",
+   "claim": "PINN：把 PDE 残差写进损失，用神经网络同时拟合观测与物理方程。",
+   "use": [
+    "W",
+    "V",
+    "G"
+   ],
+   "arxiv": "1711.10561",
+   "status": "arXiv 元数据已核验"
+  },
+  {
+   "id": "1910.03193",
+   "title": "DeepONet: Learning nonlinear operators for identifying differential equations based on the universal approximation theorem of operators",
+   "authors": "Lu Lu, Pengzhan Jin, George Em Karniadakis et al.",
+   "year": 2019,
+   "venue": "Nature Machine Intelligence 2021",
+   "area": "流体与 PDE",
+   "claim": "DeepONet：用分支/主干网络学习无穷维函数到函数的映射。",
+   "use": [
+    "W",
+    "V",
+    "G"
+   ],
+   "arxiv": "1910.03193",
+   "status": "arXiv 元数据已核验"
+  },
+  {
+   "id": "2010.08895",
+   "title": "Fourier Neural Operator for Parametric Partial Differential Equations",
+   "authors": "Zongyi Li, Nikola Kovachki, Kamyar Azizzadenesheli et al.",
+   "year": 2020,
+   "venue": "ICLR 2021",
+   "area": "流体与 PDE",
+   "claim": "FNO：在傅里叶空间学算子，分辨率无关地求解参数化 PDE。",
+   "use": [
+    "W",
+    "V",
+    "G"
+   ],
+   "arxiv": "2010.08895",
+   "status": "arXiv 元数据已核验"
+  },
+  {
+   "id": "2002.09405",
+   "title": "Learning to Simulate Complex Physics with Graph Networks",
+   "authors": "Alvaro Sanchez-Gonzalez, Jonathan Godwin, Tobias Pfaff et al.",
+   "year": 2020,
+   "venue": "ICML 2020",
+   "area": "流体与 PDE",
+   "claim": "GNS：用图神经网络学习粒子系统的局部交互，泛化到不同规模场景。",
+   "use": [
+    "W",
+    "V",
+    "G"
+   ],
+   "arxiv": "2002.09405",
+   "status": "arXiv 元数据已核验"
+  },
+  {
+   "id": "2111.00396",
+   "title": "Efficiently Modeling Long Sequences with Structured State Spaces",
+   "authors": "Albert Gu, Karan Goel, Christopher Ré et al.",
+   "year": 2021,
+   "venue": "ICLR 2022",
+   "area": "序列与状态空间",
+   "claim": "S4：用结构化状态空间矩阵高效建模超长序列。",
+   "use": [
+    "L",
+    "V",
+    "W"
+   ],
+   "arxiv": "2111.00396",
+   "status": "arXiv 元数据已核验"
+  },
+  {
+   "id": "2312.00752",
+   "title": "Mamba: Linear-Time Sequence Modeling with Selective State Spaces",
+   "authors": "Albert Gu, Tri Dao",
+   "year": 2023,
+   "venue": "COLM 2024",
+   "area": "序列与状态空间",
+   "claim": "Mamba：让状态空间模型的参数随输入变化，实现选择性记忆与线性时间。",
+   "use": [
+    "L",
+    "V",
+    "W"
+   ],
+   "arxiv": "2312.00752",
+   "status": "arXiv 元数据已核验"
+  },
+  {
+   "id": "1706.03762",
+   "title": "Attention Is All You Need",
+   "authors": "Ashish Vaswani, Noam Shazeer, Niki Parmar et al.",
+   "year": 2017,
+   "venue": "NeurIPS 2017",
+   "area": "架构与训练",
+   "claim": "Transformer：用自注意力替代循环，奠定大模型的可并行序列建模。",
+   "use": [
+    "L",
+    "C",
+    "M",
+    "V"
+   ],
+   "arxiv": "1706.03762",
+   "status": "arXiv 元数据已核验"
+  },
+  {
+   "id": "1701.06538",
+   "title": "Outrageously Large Neural Networks: The Sparsely-Gated Mixture-of-Experts Layer",
+   "authors": "Noam Shazeer, Azalia Mirhoseini, Krzysztof Maziarz et al.",
+   "year": 2017,
+   "venue": "ICLR 2017",
+   "area": "架构与训练",
+   "claim": "稀疏门控 MoE：用路由只激活少数专家，扩大容量而不等比增加算力。",
+   "use": [
+    "L",
+    "C"
+   ],
+   "arxiv": "1701.06538",
+   "status": "arXiv 元数据已核验"
+  },
+  {
+   "id": "1810.04805",
+   "title": "BERT: Pre-training of Deep Bidirectional Transformers for Language Understanding",
+   "authors": "Jacob Devlin, Ming-Wei Chang, Kenton Lee et al.",
+   "year": 2018,
+   "venue": "NAACL 2019",
+   "area": "架构与训练",
+   "claim": "BERT：双向掩码预训练，把 Transformer 变成通用语言表示器。",
+   "use": [
+    "L",
+    "C"
+   ],
+   "arxiv": "1810.04805",
+   "status": "arXiv 元数据已核验"
+  },
+  {
+   "id": "2005.14165",
+   "title": "Language Models are Few-Shot Learners",
+   "authors": "Tom B. Brown, Benjamin Mann, Nick Ryder et al.",
+   "year": 2020,
+   "venue": "NeurIPS 2020",
+   "area": "架构与训练",
+   "claim": "GPT-3：用千亿参数自回归模型展示少样本上下文学习。",
+   "use": [
+    "L",
+    "C"
+   ],
+   "arxiv": "2005.14165",
+   "status": "arXiv 元数据已核验"
+  },
+  {
+   "id": "2106.09685",
+   "title": "LoRA: Low-Rank Adaptation of Large Language Models",
+   "authors": "Edward J. Hu, Yelong Shen, Phillip Wallis et al.",
+   "year": 2021,
+   "venue": "ICLR 2022",
+   "area": "架构与训练",
+   "claim": "LoRA：冻结大矩阵，只训练低秩旁路，显著降低微调成本。",
+   "use": [
+    "L",
+    "C",
+    "M"
+   ],
+   "arxiv": "2106.09685",
+   "status": "arXiv 元数据已核验"
+  },
+  {
+   "id": "2101.03961",
+   "title": "Switch Transformers: Scaling to Trillion Parameter Models with Simple and Efficient Sparsity",
+   "authors": "William Fedus, Barret Zoph, Noam Shazeer et al.",
+   "year": 2021,
+   "venue": "JMLR 2022",
+   "area": "架构与训练",
+   "claim": "Switch Transformer：简化 MoE 路由，把参数推到万亿级。",
+   "use": [
+    "L",
+    "C"
+   ],
+   "arxiv": "2101.03961",
+   "status": "arXiv 元数据已核验"
+  },
+  {
+   "id": "2205.14135",
+   "title": "FlashAttention: Fast and Memory-Efficient Exact Attention with IO-Awareness",
+   "authors": "Tri Dao, Daniel Y. Fu, Stefano Ermon et al.",
+   "year": 2022,
+   "venue": "NeurIPS 2022",
+   "area": "架构与训练",
+   "claim": "FlashAttention：按 IO 层级分块计算精确注意力，减少显存读写。",
+   "use": [
+    "L",
+    "V",
+    "M"
+   ],
+   "arxiv": "2205.14135",
+   "status": "arXiv 元数据已核验"
+  },
+  {
+   "id": "2307.08691",
+   "title": "FlashAttention-2: Faster Attention with Better Parallelism and Work Partitioning",
+   "authors": "Tri Dao",
+   "year": 2023,
+   "venue": "ICML 2023",
+   "area": "架构与训练",
+   "claim": "FlashAttention-2：改进并行度与工作划分，进一步提高注意力吞吐。",
+   "use": [
+    "L",
+    "V"
+   ],
+   "arxiv": "2307.08691",
+   "status": "arXiv 元数据已核验"
+  },
+  {
+   "id": "2003.08934",
+   "title": "NeRF: Representing Scenes as Neural Radiance Fields for View Synthesis",
+   "authors": "Ben Mildenhall, Pratul P. Srinivasan, Matthew Tancik et al.",
+   "year": 2020,
+   "venue": "ECCV 2020",
+   "area": "几何与 3D",
+   "claim": "NeRF：用 MLP 表示连续辐射场，通过体渲染合成新视角。",
+   "use": [
+    "G",
+    "V"
+   ],
+   "arxiv": "2003.08934",
+   "status": "arXiv 元数据已核验"
+  },
+  {
+   "id": "2104.13478",
+   "title": "Geometric Deep Learning: Grids, Groups, Graphs, Geodesics, and Gauges",
+   "authors": "Michael M. Bronstein, Joan Bruna, Taco Cohen et al.",
+   "year": 2021,
+   "venue": "arXiv 2021",
+   "area": "几何与 3D",
+   "claim": "几何深度学习纲领：用对称群、图、流形与规范场统一几何先验。",
+   "use": [
+    "G",
+    "M",
+    "W"
+   ],
+   "arxiv": "2104.13478",
+   "status": "arXiv 元数据已核验"
+  },
+  {
+   "id": "2209.14988",
+   "title": "DreamFusion: Text-to-3D using 2D Diffusion",
+   "authors": "Ben Poole, Ajay Jain, Jonathan T. Barron et al.",
+   "year": 2022,
+   "venue": "NeurIPS 2022",
+   "area": "几何与 3D",
+   "claim": "DreamFusion：用 2D 扩散模型的 score 蒸馏出 3D 表示（SDS）。",
+   "use": [
+    "G",
+    "V"
+   ],
+   "arxiv": "2209.14988",
+   "status": "arXiv 元数据已核验"
+  },
+  {
+   "id": "2308.04079",
+   "title": "3D Gaussian Splatting for Real-Time Radiance Field Rendering",
+   "authors": "Bernhard Kerbl, Georgios Kopanas, Thomas Leimkühler et al.",
+   "year": 2023,
+   "venue": "SIGGRAPH 2023",
+   "area": "几何与 3D",
+   "claim": "3DGS：用各向异性高斯点云显式表示场景，实现实时可微渲染。",
+   "use": [
+    "G",
+    "V"
+   ],
+   "arxiv": "2308.04079",
+   "status": "arXiv 元数据已核验"
+  },
+  {
+   "id": "2310.08528",
+   "title": "4D Gaussian Splatting for Real-Time Dynamic Scene Rendering",
+   "authors": "Guanjun Wu, Taoran Yi, Jiemin Fang et al.",
+   "year": 2023,
+   "venue": "CVPR 2024",
+   "area": "几何与 3D",
+   "claim": "4DGS：把高斯点云扩展到时间维，做动态场景重建与渲染。",
+   "use": [
+    "G",
+    "V",
+    "W"
+   ],
+   "arxiv": "2310.08528",
+   "status": "arXiv 元数据已核验"
+  },
+  {
+   "id": "2303.11328",
+   "title": "Zero-1-to-3: Zero-shot One Image to 3D Object",
+   "authors": "Ruoshi Liu, Rundi Wu, Basile Van Hoorick et al.",
+   "year": 2023,
+   "venue": "ICCV 2023",
+   "area": "几何与 3D",
+   "claim": "Zero-1-to-3：用视角条件扩散从单图生成新视角，服务零样本 3D。",
+   "use": [
+    "G",
+    "V"
+   ],
+   "arxiv": "2303.11328",
+   "status": "arXiv 元数据已核验"
+  },
+  {
+   "id": "Sklar 1959",
+   "title": "Sklar 1959",
+   "authors": "Sklar, A.",
+   "year": 1959,
+   "venue": "Publ. Inst. Stat. Univ. Paris",
+   "area": "多模态",
+   "claim": "Copula 定理：联合分布可以分解成边缘分布与依赖结构。",
+   "use": [
+    "M",
+    "V"
+   ],
+   "arxiv": "",
+   "status": "经典文献（非 arXiv）"
+  },
+  {
+   "id": "2103.00020",
+   "title": "Learning Transferable Visual Models From Natural Language Supervision",
+   "authors": "Alec Radford, Jong Wook Kim, Chris Hallacy et al.",
+   "year": 2021,
+   "venue": "ICML 2021",
+   "area": "多模态",
+   "claim": "CLIP：用对比学习把图像与文本对齐到同一嵌入空间。",
+   "use": [
+    "M",
+    "V",
+    "L"
+   ],
+   "arxiv": "2103.00020",
+   "status": "arXiv 元数据已核验"
+  },
+  {
+   "id": "2204.03458",
+   "title": "Video Diffusion Models",
+   "authors": "Jonathan Ho, Tim Salimans, Alexey Gritsenko et al.",
+   "year": 2022,
+   "venue": "NeurIPS 2022",
+   "area": "视频生成",
+   "claim": "Video Diffusion Models：把图像扩散扩展到时空联合建模。",
+   "use": [
+    "V",
+    "W"
+   ],
+   "arxiv": "2204.03458",
+   "status": "arXiv 元数据已核验"
+  },
+  {
+   "id": "2311.15127",
+   "title": "Stable Video Diffusion: Scaling Latent Video Diffusion Models to Large Datasets",
+   "authors": "Andreas Blattmann, Tim Dockhorn, Sumith Kulal et al.",
+   "year": 2023,
+   "venue": "arXiv 2023",
+   "area": "视频生成",
+   "claim": "Stable Video Diffusion：大规模视频数据训练潜视频扩散，并系统评估。",
+   "use": [
+    "V",
+    "W"
+   ],
+   "arxiv": "2311.15127",
+   "status": "arXiv 元数据已核验"
+  },
+  {
+   "id": "2203.02155",
+   "title": "Training language models to follow instructions with human feedback",
+   "authors": "Long Ouyang, Jeff Wu, Xu Jiang et al.",
+   "year": 2022,
+   "venue": "NeurIPS 2022",
+   "area": "对齐与 RL",
+   "claim": "InstructGPT：用人类反馈的 RLHF 让语言模型遵循指令。",
+   "use": [
+    "L",
+    "C",
+    "R"
+   ],
+   "arxiv": "2203.02155",
+   "status": "arXiv 元数据已核验"
+  },
+  {
+   "id": "2305.18290",
+   "title": "Direct Preference Optimization: Your Language Model is Secretly a Reward Model",
+   "authors": "Rafael Rafailov, Archit Sharma, Eric Mitchell et al.",
+   "year": 2023,
+   "venue": "NeurIPS 2023",
+   "area": "对齐与 RL",
+   "claim": "DPO：把 RLHF 的偏好优化改写成一个闭式分类损失，绕过显式奖励模型。",
+   "use": [
+    "L",
+    "R"
+   ],
+   "arxiv": "2305.18290",
+   "status": "arXiv 元数据已核验"
+  },
+  {
+   "id": "2402.03300",
+   "title": "DeepSeekMath: Pushing the Limits of Mathematical Reasoning in Open Language Models",
+   "authors": "Zhihong Shao, Peiyi Wang, Qihao Zhu et al.",
+   "year": 2024,
+   "venue": "arXiv 2024",
+   "area": "对齐与 RL",
+   "claim": "DeepSeekMath/GRPO：用组相对策略优化替代价值网络，降低 RL 成本。",
+   "use": [
+    "L",
+    "R",
+    "C"
+   ],
+   "arxiv": "2402.03300",
+   "status": "arXiv 元数据已核验"
+  },
+  {
+   "id": "2501.12948",
+   "title": "DeepSeek-R1: Incentivizing Reasoning Capability in LLMs via Reinforcement Learning",
+   "authors": " DeepSeek-AI, Daya Guo, Dejian Yang et al.",
+   "year": 2025,
+   "venue": "arXiv 2025",
+   "area": "对齐与 RL",
+   "claim": "DeepSeek-R1：用可验证奖励的 RL 激发长链推理，并给出蒸馏路线。",
+   "use": [
+    "L",
+    "R",
+    "C"
+   ],
+   "arxiv": "2501.12948",
+   "status": "arXiv 元数据已核验"
+  },
+  {
+   "id": "Hoare 1969",
+   "title": "Hoare 1969",
+   "authors": "Hoare, C. A. R.",
+   "year": 1969,
+   "venue": "Communications of the ACM",
+   "area": "Coding LLM",
+   "claim": "Hoare 逻辑：用前置/后置条件公理化程序语义。",
+   "use": [
+    "C"
+   ],
+   "arxiv": "",
+   "status": "经典文献（非 arXiv）"
+  },
+  {
+   "id": "2107.03374",
+   "title": "Evaluating Large Language Models Trained on Code",
+   "authors": "Mark Chen, Jerry Tworek, Heewoo Jun et al.",
+   "year": 2021,
+   "venue": "arXiv 2021",
+   "area": "Coding LLM",
+   "claim": "Codex：在 GitHub 代码上微调 GPT，展示从文档生成程序的能力。",
+   "use": [
+    "C"
+   ],
+   "arxiv": "2107.03374",
+   "status": "arXiv 元数据已核验"
+  },
+  {
+   "id": "2203.07814",
+   "title": "Competition-Level Code Generation with AlphaCode",
+   "authors": "Yujia Li, David Choi, Junyoung Chung et al.",
+   "year": 2022,
+   "venue": "Science 2022",
+   "area": "Coding LLM",
+   "claim": "AlphaCode：大规模采样 + 过滤 + 聚类，在竞赛编程上达到人类中游水平。",
+   "use": [
+    "C",
+    "R"
+   ],
+   "arxiv": "2203.07814",
+   "status": "arXiv 元数据已核验"
+  },
+  {
+   "id": "2308.12950",
+   "title": "Code Llama: Open Foundation Models for Code",
+   "authors": "Baptiste Rozière, Jonas Gehring, Fabian Gloeckle et al.",
+   "year": 2023,
+   "venue": "arXiv 2023",
+   "area": "Coding LLM",
+   "claim": "Code Llama：面向代码的开源基础模型与长上下文填充训练。",
+   "use": [
+    "C"
+   ],
+   "arxiv": "2308.12950",
+   "status": "arXiv 元数据已核验"
+  },
+  {
+   "id": "2305.06161",
+   "title": "StarCoder: may the source be with you!",
+   "authors": "Raymond Li, Loubna Ben Allal, Yangtian Zi et al.",
+   "year": 2023,
+   "venue": "arXiv 2023",
+   "area": "Coding LLM",
+   "claim": "StarCoder：用 GitHub 许可数据训练的大代码模型与工具链。",
+   "use": [
+    "C"
+   ],
+   "arxiv": "2305.06161",
+   "status": "arXiv 元数据已核验"
+  },
+  {
+   "id": "1609.00893",
+   "title": "Low-Rank Tensor Networks for Dimensionality Reduction and Large-Scale Optimization Problems: Perspectives and Challenges PART 1",
+   "authors": "A. Cichocki, N. Lee, I. V. Oseledets et al.",
+   "year": 2016,
+   "venue": "arXiv 2016",
+   "area": "量子与张量",
+   "claim": "低秩张量网络用于降维与大规模优化，是张量化机器学习的工具书式综述。",
+   "use": [
+    "L",
+    "M"
+   ],
+   "arxiv": "1609.00893",
+   "status": "arXiv 元数据已核验"
+  },
+  {
+   "id": "1611.09347",
+   "title": "Quantum Machine Learning",
+   "authors": "Jacob Biamonte, Peter Wittek, Nicola Pancotti et al.",
+   "year": 2016,
+   "venue": "Nature 2017",
+   "area": "量子与张量",
+   "claim": "量子机器学习综述：把量子态、线路与经典学习任务对接。",
+   "use": [
+    "L",
+    "M"
+   ],
+   "arxiv": "1611.09347",
+   "status": "arXiv 元数据已核验"
+  },
+  {
+   "id": "2012.09265",
+   "title": "Variational Quantum Algorithms",
+   "authors": "M. Cerezo, Andrew Arrasmith, Ryan Babbush et al.",
+   "year": 2020,
+   "venue": "Nature Reviews Physics 2021",
+   "area": "量子与张量",
+   "claim": "变分量子算法：用参数化量子线路与经典优化器协同求解任务。",
+   "use": [
+    "L",
+    "M"
+   ],
+   "arxiv": "2012.09265",
+   "status": "arXiv 元数据已核验"
+  }
+ ],
+ "note": "arXiv 条目的标题、作者、年份通过 export.arxiv.org API 批量核验（2026-11-30）；非 arXiv 经典文献按通行书目信息整理。论文只用于索引与证据定位，不复制原文。"
+}
